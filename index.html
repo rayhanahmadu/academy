@@ -359,6 +359,18 @@ footer .admin:hover{background:#fff;color:var(--blue)}
 @keyframes botKursor{0%{opacity:1}100%{opacity:0}}
 @keyframes botMuncul{0%{opacity:0;transform:translateY(10px) scale(.85)}100%{opacity:1;transform:none}}
 @media(max-width:560px){#tgOpen .ava{width:72px;height:72px}#tgOpen .say{font-size:15px}}
+/* Mod tengah: kali pertama Bell muncul, di tengah skrin supaya mudah dilihat dan ditekan */
+#botDim{position:fixed;inset:0;z-index:30;background:#212a3d73;opacity:0;pointer-events:none;transition:opacity .4s}
+#botDim.on{opacity:1;pointer-events:auto}
+#tgOpen{transition:right .55s cubic-bezier(.3,1.2,.4,1),bottom .55s cubic-bezier(.3,1.2,.4,1),transform .55s cubic-bezier(.3,1.2,.4,1)}
+#tgOpen.tengah{z-index:31;right:50%;bottom:50%;transform:translate(50%,50%);align-items:center}
+#tgOpen.tengah .ava{width:150px;height:150px}
+#tgOpen.tengah .bubble{border-radius:20px}
+#tgOpen.tengah .bubble::after{right:calc(50% - 8px)}
+#tgOpen.tengah .hint{right:auto;left:50%;top:calc(100% + 16px);margin:0;translate:-50% 0;text-align:center;font-size:18px;padding:12px 22px 13px;animation:botLonjak 1.2s ease-in-out infinite}
+#tgOpen.tengah .hint::after{right:auto;left:50%;top:-7px;margin:0 0 0 -7px;border:7px solid transparent;border-top:0;border-bottom-color:var(--blue)}
+#tgOpen.tengah .dot{width:24px;height:24px}
+@keyframes botLonjak{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(max-width:420px){#tg li a{grid-template-columns:42px minmax(0,1fr) auto;gap:11px;padding:10px 10px 10px 10px}#tg .ic{width:42px;height:42px}#tg .go{padding:8px 12px;font-size:13px}#tg li small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -462,6 +474,7 @@ footer .admin:hover{background:#fff;color:var(--blue)}
     <p class="foot">Group akan dibuka dalam aplikasi Telegram.</p>
   </div>
 </dialog>
+<div id="botDim" aria-hidden="true"></div>
 <div id="tgOpen" class="bot">
   <div class="bubble" id="botBubble" role="status" aria-live="polite" hidden>
     <button class="bx" type="button" id="botHide" aria-label="Tutup mesej">×</button>
@@ -1132,16 +1145,21 @@ const talk=()=>{
   typing=setInterval(()=>{k+=2;say.textContent=BOT_SAY.slice(0,k);if(k>=BOT_SAY.length){clearInterval(typing);tgOpen.classList.remove('talking');botGo.classList.add('on')}},40);
 };
 const hush=()=>{clearInterval(typing);tgOpen.classList.remove('talking');bubble.hidden=true;ava.setAttribute('aria-expanded','false')};
-ava.onclick=()=>bubble.hidden?talk():hush();
-$('botHide').onclick=()=>{hush();ava.focus()};
-botGo.onclick=()=>{hush();openTg()};
+// Dari tengah skrin ke bucu kanan bawah
+const dim=$('botDim'),toCorner=()=>{tgOpen.classList.remove('tengah');dim.classList.remove('on')};
+ava.onclick=()=>bubble.hidden?talk():(hush(),toCorner());
+$('botHide').onclick=()=>{hush();toCorner();ava.focus()};
+botGo.onclick=()=>{hush();toCorner();openTg()};
+dim.onclick=()=>{hush();toCorner()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&tgOpen.classList.contains('tengah')){hush();toCorner()}});
 // Tarik pemegang ke bawah untuk tutup
 let y0=null;
 $('tgGrab').addEventListener('pointerdown',e=>{y0=e.clientY;tg.style.transition='none';e.target.setPointerCapture(e.pointerId)});
 $('tgGrab').addEventListener('pointermove',e=>{if(y0!=null)tg.style.translate=`0 ${Math.max(0,e.clientY-y0)}px`});
 $('tgGrab').addEventListener('pointerup',e=>{const d=e.clientY-y0;y0=null;dragged=Math.abs(d)>4;tg.style.transition='';if(d>90)closeTg();else if(d>4)tg.style.translate=''});
-// Sebaik sahaja ejen mula tatal ke bawah, Bell naik dengan tulisan "Sila tekan saya!"
-const firstScroll=()=>{if(scrollY<60)return;removeEventListener('scroll',firstScroll);tgOpen.classList.add('on')};
+// Sebaik sahaja ejen mula tatal ke bawah, Bell muncul di tengah skrin dengan tulisan "Sila tekan saya!"
+const firstScroll=()=>{if(scrollY<60)return;removeEventListener('scroll',firstScroll);
+  tgOpen.classList.add('on','tengah');dim.classList.add('on');ava.focus({preventScroll:true})};
 addEventListener('scroll',firstScroll,{passive:true});
 }
 </script>
