@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rayhanah Academy | Portal Ejen</title>
+<link rel="icon" href="images/academy/logo-emblem.webp">
+<meta name="description" content="Rak bahan jualan untuk ejen Rayhanah: kapsyen, poster, skrip video dan kalendar kelas dalam satu tempat.">
+<meta property="og:title" content="Rayhanah Academy | Portal Ejen">
+<meta property="og:description" content="Kapsyen, poster, skrip video dan kalendar kelas untuk ejen Rayhanah.">
+<meta name="theme-color" content="#f2eee6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Gelasio:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f2eee6;--page:#fffbf0;--cover:#f4dfba;
+  --blue:#1f3f9a;--green:#16604f;--sun:#dd7449;
+  --ink:#212a3d;--soft:#565d6c;--line:#bfbcb6;
+  --serif:Georgia,Gelasio,"Times New Roman",serif;
+  --sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --gut:max(20px,4vw,env(safe-area-inset-left,0px));
+  /* 1 unit rak; semua saiz buku dikira daripada ini */
+  --s:clamp(.68px,calc((100vw - 60px)/1325),.88px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--blue);line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,56px)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1365px;margin-inline:auto;padding-inline:var(--gut)}
+.label{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;line-height:1.5;word-spacing:.12em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:50px;padding:10px 40px;border-radius:99px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s}
+.btn:hover{background:#16307a}
+.link{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:700;color:var(--blue);text-decoration:none}
+.link:hover{text-decoration:underline;text-underline-offset:5px}
+.arrow{font-family:var(--sans);font-weight:400;line-height:1}
+
+/* Kepala */
+header{position:sticky;top:0;z-index:10;background:inherit}
+.top{display:flex;align-items:center;gap:clamp(24px,5vw,84px);min-height:84px;border-bottom:1px solid var(--blue)}
+.brand{margin-right:auto;display:block;line-height:0;text-decoration:none}
+.brand img{display:block;height:62px;width:auto;filter:drop-shadow(0 1px 0 #7a560f40)}
+
+nav{display:flex;gap:clamp(24px,4.5vw,76px)}
+nav a{position:relative;display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--blue)}
+nav a[aria-current]{color:var(--blue);font-weight:700}
+nav a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;bottom:2px;height:1px;background:var(--blue)}
+.pill{display:flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--blue);border-radius:99px;font-size:14px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
+.pill:hover{background:var(--blue);color:#fff}
+
+/* Rak */
+.hero{padding-top:clamp(24px,3vw,38px);text-align:center;overflow-x:clip}
+.hero h1{font-size:clamp(33px,4vw,52px)}
+.hero .intro{margin:12px auto 0;max-width:56ch;color:var(--ink)}
+.shelf{display:flex;justify-content:center;align-items:center;gap:calc(5*var(--s));padding:22px 0 34px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.spine{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s));padding:calc(var(--w)*.36*var(--s)) 0;border-radius:4px;background:linear-gradient(90deg,#0002,#fff1 22%,#fff0 70%,#0002),var(--c);color:var(--t);box-shadow:0 14px 22px -8px #4a3a2055;font:calc(var(--w)*.34*var(--s))/1 var(--serif);transition:translate .25s}
+.spine::before{content:"";position:absolute;inset:calc(4*var(--s));border:1px solid;opacity:.55;border-radius:3px}
+.spine b{font-weight:400;writing-mode:vertical-rl;white-space:nowrap}
+.spine i{font-style:normal;font-size:.8em}
+.spine img{width:72%;height:auto;pointer-events:none}
+.spine:hover{translate:0 -8px}
+.shelf .cover{flex:none;width:calc(308*var(--s));margin-inline:calc(9*var(--s))}
+.shelf{position:relative;cursor:grab}
+.shelf.drag{cursor:grabbing}.shelf.drag *{pointer-events:none}
+.shelf .cover{z-index:2;cursor:inherit}
+.shelf .ghost{position:absolute;margin:0;z-index:1;pointer-events:none}
+
+/* Kulit buku: tulang kain, kertas krim, bingkai emas, logo dan landskap */
+.cover{position:relative;display:block;aspect-ratio:308/462;container-type:inline-size;border-radius:3px 6px 6px 3px;overflow:hidden;color:var(--k);text-align:center;box-shadow:0 18px 34px -8px #4a3a2077;background:#f7e6c4}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:9%;border-right:1.5px solid #d9b26a;background:linear-gradient(90deg,#0003,#fff3 28%,#0000 60%,#0003),repeating-linear-gradient(0deg,#ffffff12 0 1px,#0000 1px 3px),var(--c);box-shadow:2px 0 5px #0003}
+.cover::after{content:"";position:absolute;inset:3.4% 4.6% 3.4% 13.6%;border:1.5px solid #cfa050;outline:1px solid #cfa05088;outline-offset:-5px;border-radius:2px;pointer-events:none}
+.cover .logo{position:absolute;left:35.5%;top:7.4%;width:38%;aspect-ratio:640/376;background:currentColor;-webkit-mask:url(assets/logo-rayhanah-emas.png) center/contain no-repeat;mask:url(assets/logo-rayhanah-emas.png) center/contain no-repeat}
+.cover strong{position:absolute;left:17%;right:8%;top:25%;height:19%;display:grid;place-content:center;text-wrap:balance;font:400 13.4cqw/1.04 var(--serif);text-transform:uppercase;letter-spacing:.01em}
+.cover span{position:absolute;left:17%;right:8%;top:44.4%;font:700 max(9.5px,3.9cqw)/1.3 var(--sans)}
+
+.pick{display:grid;grid-template-columns:56px minmax(0,440px) 56px;justify-content:center;align-items:center;gap:8px 24px}
+.pick button{height:56px;font-size:34px;color:var(--blue);border-radius:50%}
+.pick button:hover{background:#1f3f9a14}
+.pick h2{font-weight:700;font-size:clamp(29px,3.8vw,48px)}
+.hero .desc{margin:6px 0 20px}
+.sec{padding-block:clamp(64px,8vw,116px) 0}
+
+/* Dalam buku */
+.book{display:grid;grid-template-columns:minmax(0,394px) minmax(0,1fr);gap:clamp(32px,5.6vw,78px);margin-top:28px;align-items:start}
+.search{position:relative;display:block;margin:22px 0 20px}
+.search input{width:100%;height:54px;padding:0 56px 0 24px;border:1px solid #8d8b88;border-radius:99px;background:#fff6;font-size:17px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#646872}
+.search svg{position:absolute;right:20px;top:14px;pointer-events:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 24px;border:1px solid var(--blue);border-radius:99px;color:var(--blue);font-size:15px;font-weight:700}
+.filters button[aria-pressed=true]{background:var(--blue);color:#fff}
+.rows{border-top:1px solid var(--line)}
+.rows button{display:grid;grid-template-columns:32px 56px minmax(0,1fr) 118px 30px;align-items:center;gap:20px;width:100%;min-height:72px;padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+.rows button:hover,.rows button[aria-pressed=true]{background:#1f3f9a0f}
+.rows img{width:56px;height:56px;object-fit:cover}
+.rows h3{font-size:22px;color:var(--ink);line-height:1.25}
+.rows .arrow{font-size:26px;color:var(--blue)}
+.note{margin-top:18px;font-size:15px;color:var(--soft)}
+.none{padding:26px 6px;border-bottom:1px solid var(--line)}
+
+/* Buku terbuka */
+.hint{margin-top:clamp(48px,6vw,80px);color:var(--soft)}
+#halaman{margin-top:18px;scroll-margin-top:110px}
+#halaman .pg{min-height:760px}
+.pg h2{margin:18px 0 24px;font-size:clamp(30px,3.3vw,46px);overflow-wrap:anywhere}
+.pg.r h2{font-size:clamp(27px,2.7vw,36px)}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,2.4vw,34px);align-items:start}
+.show .text{white-space:pre-line;font-size:17px;line-height:1.65}
+.show.wide{grid-template-columns:minmax(0,1fr)}
+.show figure{margin:0}
+[hidden]{display:none!important}
+.show video,.show iframe,.show img.full{display:block;width:100%;height:auto;max-height:70vh;aspect-ratio:auto;object-fit:contain;background:#e9dfc8}
+.show iframe{border:0;aspect-ratio:16/9}
+.play{display:grid;place-items:center;width:56px;height:56px;background:var(--blue);color:#fff}
+.play.big{display:flex;justify-content:center;gap:12px;width:100%;height:auto;aspect-ratio:4/3;font-weight:700;text-decoration:none}
+.vbook{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:26px 10px 0 0;perspective:2400px;box-shadow:3px 3px 0 #f3ead6,4px 4px 0 #cdbb98,7px 7px 0 #f3ead6,8px 8px 0 #cdbb98,0 26px 44px -8px #4a3a2066;touch-action:pan-y}
+.pg{grid-area:1/1;display:flex;flex-direction:column;min-width:0;min-height:600px;padding:clamp(22px,2.6vw,38px);cursor:pointer;backface-visibility:hidden;transform-origin:100% 50%;background:linear-gradient(270deg,#7a5c3a4d,#7a5c3a12 5%,#0000 12%),var(--page)}
+.pg.r{grid-area:1/2;transform-origin:0 50%;background:linear-gradient(90deg,#7a5c3a4d,#7a5c3a12 5%,#0000 12%),var(--page)}
+.pg.vid video,.pg.vid iframe,.pg.vid img,.pg.vid .play.big{display:grid;flex:1;width:100%;height:0;min-height:0;border:0;object-fit:contain;background:#212a3d;color:#fff;align-content:center}
+.pg .cap{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.pg .acts{margin-top:16px;gap:0 28px;justify-content:flex-start}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
+.nums button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-weight:700;color:var(--blue)}
+.nums button:hover{border-color:var(--blue)}
+.nums [aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.turns{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.turns .link{text-align:left;line-height:1.35}
+.turns .fwd{margin-left:auto;text-align:right}
+.turns small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.pg.r.more::after{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;background:linear-gradient(135deg,#f3ead6 46%,#a58b5f 50%,var(--paper,#efe9df) 52%);box-shadow:-3px -3px 7px #4a3a2033;transition:width .25s,height .25s;pointer-events:none}
+.pg.r.more{position:relative;padding-bottom:40px}
+.pg.r.more:hover::after{width:46px;height:46px}
+@media(max-width:820px){
+  .vbook{grid-template-columns:1fr;scroll-margin-top:124px}
+  .pg,.pg.r{min-height:0;transform-origin:0 50%;background:linear-gradient(90deg,#7a5c3a4d,#7a5c3a12 4%,#0000 10%),var(--page)}
+  .pg{padding:20px 20px 0 26px}
+  .pg.r{grid-area:2/1;padding:20px 20px 40px 26px}
+  .pg.r.solo{grid-area:1/1/3/2}
+  #halaman .pg{min-height:0}
+  #halaman .pg.solo{min-height:min(620px,80vh)}
+  .fill{display:none}
+  .toc{margin-top:18px}
+  .pg.vid video,.pg.vid iframe,.pg.vid img,.pg.vid .play.big{flex:none;height:min(440px,62vh)}
+}
+.gallery{border-top:1px solid var(--line);padding-top:22px}
+.gallery>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px;margin-top:14px}
+.gallery button{text-align:left;font-size:15px;line-height:1.35}
+.gallery img,.gallery .play{width:100%;height:150px;object-fit:cover;margin-bottom:8px}
+.show img:not(.full){display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cover)}
+.sect{padding-top:20px}
+.sect+.sect{margin-top:14px;border-top:1px solid var(--line)}
+.sect h3{font-size:clamp(23px,2vw,28px);line-height:1.25}
+.sect p{margin-top:8px;white-space:pre-line;overflow-wrap:anywhere}
+.sect .link{font-size:15px}
+.sect .nota{color:var(--soft);font-size:15px}
+.fill{position:relative;flex:1;margin-top:20px;background:var(--cover)}
+.fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.toc{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.show+.toc{margin-top:22px}
+.toc div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toc button{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:99px;font-size:15px;color:var(--blue)}
+.toc .on{background:var(--blue);border-color:var(--blue);color:#fff}
+.toc button:hover{border-color:var(--blue)}
+.foot{margin-top:auto}
+.ukur{position:absolute!important;visibility:hidden;pointer-events:none;left:0;top:0}
+.sect [lang=ar]{font:27px/2.1 Amiri,"Traditional Arabic","Geeza Pro","Noto Naskh Arabic","Times New Roman",serif;text-align:right;color:var(--green);margin-bottom:12px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:18px;margin-bottom:24px}
+.steps .label{line-height:2}
+.steps b{display:block;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:34px}
+
+/* Kalendar */
+.cal{display:grid;grid-template-columns:minmax(0,805px) minmax(0,1fr);gap:clamp(32px,4vw,56px)}
+.wall{overflow:clip;background:var(--page);box-shadow:0 22px 40px -10px #4a3a2066}
+.month{position:relative;display:flex;align-items:flex-start;gap:8px;height:216px;padding:24px clamp(18px,2.6vw,34px);background:var(--cover);overflow:hidden}
+.month canvas{position:absolute;inset:0;width:100%;height:100%}
+.month>:not(canvas){position:relative}
+.month h2{margin-right:auto}
+.month button{display:grid;place-items:center;min-width:48px;height:48px;background:var(--page);color:var(--blue);font-size:24px;border-radius:99px;transition:background .2s,color .2s}
+.month #today{padding:0 24px;font-size:16px;font-weight:700}
+.month button:hover{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:10px clamp(10px,1.6vw,22px) clamp(14px,1.8vw,24px)}
+.grid.in{animation:bulan .32s ease-out}
+@keyframes bulan{from{opacity:0;transform:translateX(var(--dx,0))}}
+.grid .label{text-align:center;padding:8px 0 16px}
+.day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;height:94px;padding:10px 12px;border-top:1px solid #e3d8c0;font:400 21px/1 var(--serif);text-align:left}
+.day.ahad{color:#a34a22}
+.day small{font:700 13px/1.15 var(--sans)}
+/* Hari acara: kulit buku kecil dengan warna acara */
+button.day{height:86px;margin:4px 3px;padding:9px 6px 9px 15px;border:0;border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0003 7px,#ffffff38 7px 8px,#0000 8px),var(--c);color:var(--t);box-shadow:0 5px 9px -4px #4a3a2099;transition:transform .2s,box-shadow .2s}
+button.day:hover{transform:translateY(-3px);box-shadow:0 10px 14px -5px #4a3a2099}
+.day.now:not(button){color:var(--blue);font-weight:700}
+.day.now:not(button)::after{content:"Hari ini";font:700 13px/1.15 var(--sans);color:var(--blue)}
+.day.now:not(button)::before{content:"";position:absolute;inset:4px 3px;border:2px solid var(--sun);border-radius:5px;pointer-events:none}
+.day[aria-pressed=true],button.day.now{outline:3px solid var(--sun);outline-offset:2px}
+.side{padding-left:0}
+.pickd{display:flex;align-items:center;gap:18px}
+.pickd .status{margin:8px 0 0}
+.side .pickd+h3{margin-top:22px}
+.leafd{flex:none;display:grid;justify-items:center;align-content:center;width:78px;height:88px;border-radius:5px;background:linear-gradient(#0003 22px,#ffffff38 22px 23px,#0000 23px),var(--c);color:var(--t);font:400 38px/1 var(--serif);padding-top:20px;box-shadow:0 8px 14px -6px #4a3a2099;position:relative}
+.leafd small{position:absolute;top:4px;font:700 13px/1.1 var(--sans);text-transform:uppercase}
+.next .leafd{width:52px;height:56px;padding-top:15px;font-size:24px;box-shadow:none;background:linear-gradient(#0003 17px,#0000 17px),var(--c)}
+.next .leafd small{top:2px;font-size:12px}
+.status{display:inline-block;margin:26px 0 18px;padding:6px 16px;border-radius:99px;background:var(--green);color:#fff;font-size:13px;font-weight:700;text-transform:uppercase}
+.status.past{background:#5d6067}
+.side h3{font-size:36px;margin-bottom:12px}
+.side .btn{margin:24px 0 34px}
+.next{border-top:1px solid var(--line);padding-top:28px}
+.next button{display:grid;grid-template-columns:62px minmax(0,1fr) 28px;gap:16px;align-items:center;width:100%;min-height:72px;border-bottom:1px solid var(--line);text-align:left;font:21px/1.2 var(--serif)}
+.next button:hover{background:#1f3f9a0f}
+.next p{margin-top:10px;color:var(--soft)}
+.event{margin-top:clamp(52px,7vw,92px);scroll-margin-top:110px;align-items:center}
+.event h2{margin-bottom:18px}
+.event .lead{font-size:clamp(17px,1.5vw,21px);max-width:56ch;margin-bottom:32px}
+.event .status{margin-top:0}
+.event dl>div{display:grid;grid-template-columns:minmax(110px,230px) minmax(0,1fr);align-items:center;min-height:55px;padding:8px 0;border-top:1px solid var(--line)}
+.event .acts{margin-top:14px}
+.event .btn{background:var(--green)}
+.event .btn:hover{background:#0f4a3c}
+
+/* Penutup */
+.end{position:relative;margin-top:clamp(72px,9vw,130px);height:clamp(500px,46vw,640px);background:var(--cover);text-align:center;overflow:hidden}
+.end canvas{position:absolute;inset:0;width:100%;height:100%}
+.end .wrap{position:relative;padding-top:clamp(44px,5vw,72px)}
+.end p{margin:14px auto 24px;max-width:46ch}
+footer{background:var(--blue);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;padding-block:24px max(24px,env(safe-area-inset-bottom))}
+footer .wrap{align-items:center}
+footer .label{color:#fff}
+footer .admin{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #fff;border-radius:99px;color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+footer .admin:hover{background:#fff;color:var(--blue)}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));translate:-50% 0;z-index:20;padding:13px 26px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+
+@media(max-width:1020px){
+  .cal{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){
+  html{scroll-padding-top:118px}
+  .top{flex-wrap:wrap;gap:0;padding-top:8px;min-height:0}
+  .brand img{height:52px}
+  nav{order:3;width:100%;justify-content:space-between;gap:10px}
+  nav a{font-size:min(15px,4.1vw)}
+  .book{grid-template-columns:minmax(0,1fr)}
+  .book>.cover{width:min(56%,240px);margin-inline:auto}
+  #halaman,.event{scroll-margin-top:124px}
+}
+@media(max-width:560px){
+  html{scroll-padding-top:112px}
+  .brand img{height:44px}
+  .pill{padding:0 18px}
+  .hero h1{font-size:30px}
+  .hero .intro{font-size:16px;line-height:1.5}
+  .shelf{padding:18px 0 24px}
+  .pick{grid-template-columns:48px minmax(0,1fr) 48px;gap:4px}
+  .filters button{padding:0 17px}
+  .rows button{grid-template-columns:24px 56px minmax(0,1fr) 24px;gap:2px 12px;padding-block:14px}
+  .rows h3{font-size:20px}
+  .rows .label:first-child,.rows img,.rows .play{grid-row:1/3}
+  .rows .type{grid-area:2/3}
+  .show{grid-template-columns:42% minmax(0,1fr);gap:16px}
+  .show .text{font-size:16px;line-height:1.5}
+  .show .link{font-size:15px;gap:6px}
+  #halaman .acts{margin-top:14px}
+  .rows .arrow{grid-area:1/4/3/5}
+  .acts .btn{width:100%}
+  .acts{justify-content:center}
+  .month{height:200px;padding:16px 14px;gap:6px}
+  .month h2{font-size:min(27px,6.4vw);padding-top:8px;white-space:nowrap}
+  .month button{min-width:44px;height:44px}
+  .month #today{padding:0 14px;font-size:15px;position:absolute;right:14px;top:68px}
+  .grid{padding-inline:6px}
+  .grid .label{padding-block:8px 10px;font-size:12px}
+  .day{height:56px;padding:0;align-items:center;justify-content:center;font-size:19px}
+  button.day{height:48px;padding:0 0 0 5px;background:linear-gradient(90deg,#0003 5px,#ffffff38 5px 6px,#0000 6px),var(--c)}
+  .day small,.day.now:not(button)::after{display:none}
+  .event dl>div{grid-template-columns:104px minmax(0,1fr)}
+}
+/* Group Telegram: panel link tree yang naik dari bawah */
+#tg{position:fixed;inset:auto 0 0;margin:0 auto;width:min(560px,100%);max-width:none;max-height:min(88vh,820px);padding:0;border:0;border-radius:28px 28px 0 0;background:var(--page);color:var(--ink);box-shadow:0 -24px 60px -20px #212a3d80;overflow:auto;overscroll-behavior:contain;translate:0 105%;transition:translate .55s cubic-bezier(.2,.9,.25,1.05)}
+#tg[open]{display:block}
+#tg.on{translate:0 0}
+#tg::backdrop{background:#212a3d00;transition:background .4s}
+#tg.on::backdrop{background:#212a3d8c}
+#tg .grab{display:block;width:100%;padding:12px 0 4px;border:0;background:none;cursor:grab;touch-action:none}
+#tg .grab span{display:block;width:46px;height:5px;margin:auto;border-radius:9px;background:var(--line)}
+#tg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#212a3d12;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#tg .in{padding:6px clamp(18px,5vw,34px) calc(26px + env(safe-area-inset-bottom))}
+#tg .head{text-align:center}
+#tg .head img{display:block;height:64px;width:auto;margin:6px auto 12px}
+#tg h2{font:400 clamp(25px,6vw,31px)/1.15 var(--serif);color:var(--blue)}
+#tg .head p{margin-top:8px;color:var(--soft);font-size:15px;line-height:1.5}
+#tg ol{list-style:none;display:grid;gap:12px;margin-top:22px}
+#tg li{opacity:0;translate:0 18px;transition:opacity .45s,translate .45s cubic-bezier(.2,.9,.25,1.1);transition-delay:calc(.18s + var(--i)*.07s)}
+#tg.on li{opacity:1;translate:0 0}
+#tg li a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:72px;padding:12px 14px 12px 12px;border-radius:18px;background:#fff;border:1px solid #1f3f9a26;color:var(--ink);text-decoration:none;box-shadow:0 8px 18px -14px #212a3d66;transition:transform .2s,box-shadow .2s,border-color .2s}
+#tg li a:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 14px 24px -14px #1f3f9a80}
+#tg li a:active{transform:scale(.98)}
+#tg li a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#tg .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#37aee2,#1e96c8);color:#fff}
+#tg .ic svg{width:26px;height:26px}
+#tg li b{display:block;font:700 15px/1.25 var(--sans);letter-spacing:.03em}
+#tg li small{display:block;margin-top:2px;color:var(--soft);font-size:14px;line-height:1.35}
+#tg .go{padding:9px 16px;border-radius:99px;background:var(--blue);color:#fff;font:700 14px var(--sans);white-space:nowrap}
+#tg .foot{margin-top:18px;text-align:center;font-size:13px;color:var(--soft)}
+#tgOpen{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:9px;min-height:52px;padding:0 20px 0 14px;border:0;border-radius:99px;background:linear-gradient(160deg,#37aee2,#1e96c8);color:#fff;font:700 15px var(--sans);box-shadow:0 14px 28px -10px #1e96c8b3;cursor:pointer;opacity:0;translate:0 20px;pointer-events:none;transition:opacity .3s,translate .3s}
+#tgOpen svg{width:24px;height:24px}
+#tgOpen.on{opacity:1;translate:0 0;pointer-events:auto}
+#tgOpen:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(max-width:420px){#tg li a{grid-template-columns:42px minmax(0,1fr) auto;gap:11px;padding:10px 10px 10px 10px}#tg .ic{width:42px;height:42px}#tg .go{padding:8px 12px;font-size:13px}#tg li small{font-size:13px}#tgOpen span{display:none}#tgOpen{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="top">
+  <a class="brand" href="#rak"><img src="images/academy/logo-academy-mendatar.webp" alt="Rayhanah Academy" width="900" height="221"></a>
+  <nav aria-label="Menu utama">
+    <a href="#rak" aria-current="true">Rak buku</a>
+    <a href="#bahan">Bahan marketing</a>
+    <a href="#kalendar">Kalendar acara</a>
+  </nav>
+  <a class="pill" href="https://rayhanahmadu.github.io/dropship/">Mula dropship</a>
+</div></div></header>
+
+<main>
+<section class="hero" id="rak">
+  <div class="wrap">
+    <h1>Bahan jualan ejen Rayhanah, dalam satu rak</h1>
+    <p class="intro">Ambil kapsyen, poster dan skrip video, kemudian sertai kelas bersama jurulatih.</p>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <div class="wrap">
+    <div class="pick">
+      <button id="prev" aria-label="Buku sebelumnya"><span class="arrow">←</span></button>
+      <h2 id="name" aria-live="polite"></h2>
+      <button id="next" aria-label="Buku seterusnya"><span class="arrow">→</span></button>
+    </div>
+    <p class="desc" id="desc"></p>
+    <a class="btn" href="#bahan">Buka buku <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<section class="sec wrap" id="bahan">
+  <p class="label" id="crumb"></p>
+  <div class="book">
+    <div class="cover" id="bookCover"></div>
+    <div>
+      <h2 id="bookName"></h2>
+      <p style="margin-top:14px;font-size:19px">Pilih bahan untuk kempen anda hari ini.</p>
+      <label class="search"><input id="q" type="search" placeholder="Cari tajuk atau produk…" aria-label="Cari tajuk atau produk" autocomplete="off">
+        <svg width="26" height="26" fill="none" stroke="#1f3f9a" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="m16.5 16.5 8 8"/></svg></label>
+      <div class="filters" id="filters" role="group" aria-label="Jenis bahan"></div>
+      <div class="rows" id="rows"></div>
+      <p class="note" id="count" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <p class="hint">Tekan sebelah kanan buku untuk selak ke muka seterusnya.</p>
+
+  <article class="vbook" id="halaman" aria-label="Buku maklumat"></article>
+</section>
+
+<section class="sec wrap" id="kalendar">
+  <div class="cal">
+    <div class="wall">
+      <div class="month">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <h2 id="month" aria-live="polite"></h2>
+        <button id="mPrev" aria-label="Bulan sebelumnya"><span class="arrow">←</span></button>
+        <button id="mNext" aria-label="Bulan seterusnya"><span class="arrow">→</span></button>
+        <button id="today">Hari ini</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="side" id="side"></div>
+  </div>
+  <article class="book event" id="acara">
+    <div class="cover" id="evCover"></div>
+    <div id="ev"></div>
+  </article>
+</section>
+
+<section class="end">
+  <canvas id="land" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Pilih satu buku untuk hari ini</h2>
+    <p>Baru bermula? Buka buku pertama dan ikut langkahnya satu demi satu.</p>
+    <a class="btn" id="start" href="#bahan">Buka Mula di Sini <span class="arrow">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span class="label">Rayhanah Academy / Portal ejen</span>
+  <a class="admin" href="admin.html">Log masuk admin <span class="arrow">→</span></a>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<dialog id="tg" aria-labelledby="tgTitle">
+  <button class="grab" type="button" id="tgGrab" aria-label="Tutup"><span></span></button>
+  <button class="x" type="button" id="tgClose" aria-label="Tutup">×</button>
+  <div class="in">
+    <div class="head">
+      <img src="images/academy/logo-academy.webp" alt="" width="600" height="430">
+      <h2 id="tgTitle">Sertai group Telegram Rayhanah</h2>
+      <p>Poster, video dan bahan marketing terkini dikongsi dalam group ini. Tekan untuk join.</p>
+    </div>
+    <ol id="tgList"></ol>
+    <p class="foot">Group akan dibuka dalam aplikasi Telegram.</p>
+  </div>
+</dialog>
+<button id="tgOpen" type="button" aria-label="Buka senarai group Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg><span>Group Telegram</span></button>
+
+<script src="assets/academy-config.js"></script>
+<script>
+{
+/* ============ KANDUNGAN: ubah di sini ============ */
+const K='Kapsyen',P='Poster',S='Skrip video',R='Produk',V='Video';
+// [nama, warna tulang, warna teks, dakwat kulit, matahari, keterangan, bahan, jumlah sebenar (jika ada)]
+const BOOKS=[
+ ['Mula di Sini','#8b2f2a','#fff','#8b2f2a','#e0a043','Langkah pertama untuk ejen baharu',[
+  ['Kenalkan diri sebagai ejen',K,'Assalamualaikum semua.\nMulai hari ini saya ejen Rayhanah.\n\nSaya akan kongsi produk, cara guna dan jawab soalan anda di sini.\n\nAda produk yang anda nak tahu dahulu? Tulis di ruangan komen.'],
+  ['Kad kenalan ejen',P,'Tajuk: Ejen Rayhanah anda\n\nBaris kedua: Nama dan kawasan anda.\n\nBaris akhir: WhatsApp saya untuk tanya produk.'],
+  ['Hari pertama saya',S,'Buka: "Hari ini hari pertama saya sebagai ejen Rayhanah."\n\nTunjuk: Buka kotak dan susun produk di atas meja.\n\nTutup: "Nak saya cuba yang mana dahulu?"']]],
+ ['Kenali Produk','#16604f','#fff','#16604f','#dd7449','8 produk dengan gambar, manfaat, cara guna dan dalil',[
+  ['Habbatus Sauda',R,'Minyak habbatussauda dalam softgel.\n\n• 500 mg setiap softgel\n• 120 softgel sebotol\n\nNak tahu lagi? Mesej saya.'],
+  ['Zaitun Gold',R,'Minyak zaitun extra virgin dalam softgel.\n\n• 500 mg setiap softgel\n• 120 softgel sebotol\n\nNak tahu lagi? Mesej saya.'],
+  ['Kelapa Dara',R,'Minyak kelapa dara (VCO) dalam softgel.\n\n• 500 mg setiap softgel\n• 120 softgel sebotol\n\nNak tahu lagi? Mesej saya.'],
+  ['Set Sunnah',R,'Habbatus Sauda dan Zaitun Gold dalam satu set.\n\n• 2 botol\n• 120 softgel setiap botol\n\nNak tahu lagi? Mesej saya.'],
+  ['Madu Royal Sidr',R,'Madu Lembah Hadramawt dari Yaman.\n\n• 500 g sebotol\n• Datang dalam kotak\n\nNak tahu lagi? Mesej saya.'],
+  ['Madu Sumur Premium',R,'Madu Lembah Hadramawt dari Yaman.\n\n• 500 g sebotol\n• Datang dalam kotak\n\nNak tahu lagi? Mesej saya.'],
+  ['Hayya Essence',R,'Madu bunga premium.\n\n• 250 g sebalang\n• Balang bertutup\n\nNak tahu lagi? Mesej saya.'],
+  ['Hayya Face Wash',R,'Sabun muka habbatussauda dan madu.\n\n• 30 g sebuku\n• Datang dalam kotak\n\nNak tahu lagi? Mesej saya.']]],
+ ['Media Sosial','#1f3f9a','#fff','#1f3f9a','#dd7449','12 bahan untuk TikTok, Instagram dan WhatsApp',[
+  ['Habbatussauda dalam softgel',K,'Tak tahan rasa minyak habbatussauda?\nCuba Rayhanah dalam bentuk softgel.\nTak perlu sukat dengan sudu lagi.\n\nSetiap softgel mengandungi 500 mg minyak habbatussauda. Ada 120 softgel sebotol.\n\nNak tengok produknya? Klik beg kuning.'],
+  ['Madu dan sarapan pagi',P,'Tajuk: Madu di meja sarapan\n\nVisual: Balang madu, roti bakar dan cahaya pagi dari tingkap.\n\nBaris akhir: Mesej saya untuk tempah.'],
+  ['Apa dalam beg kerja saya?',S,'Buka: "Apa ada dalam beg kerja saya hari ini?"\n\nTunjuk: Keluarkan barang satu demi satu. Produk Rayhanah yang terakhir.\n\nTutup: "Pautan ada di beg kuning."'],
+  ['Cara hidang madu',S,'Buka: "Tiga cara saya hidang madu di rumah."\n\nTunjuk: Atas roti, dalam yogurt dan bersama buah.\n\nTutup: "Anda suka cara yang mana?"']],12],
+ ['Skrip Jualan','#43322b','#fff','#43322b','#dd7449','Ayat untuk mula, jawab dan tutup perbualan',[
+  ['Balasan pertama di WhatsApp',K,'Terima kasih kerana bertanya.\n\nBoleh saya tahu produk ini untuk kegunaan sendiri atau hadiah?\n\nNanti saya cadangkan pilihan yang sesuai.'],
+  ['Bila pelanggan kata mahal',K,'Saya faham, harga memang perlu difikirkan.\n\nBoleh saya kongsi isi dan kuantitinya dahulu? Lepas itu anda boleh bandingkan dengan tenang.'],
+  ['Susulan selepas tiga hari',K,'Salam, saya nak bertanya semula tentang produk yang anda tengok tempoh hari.\n\nMasih ada soalan yang boleh saya bantu?']]],
+ ['Video Pendek','#dcc4a0','#3a3029','#6b4a22','#c9562f','Skrip dan susunan babak untuk video telefon',[
+  ['Buka kotak dalam 20 saat',S,'0 hingga 3 saat: Tunjuk kotak yang masih tertutup.\n\n4 hingga 15 saat: Buka dan keluarkan produk.\n\n16 hingga 20 saat: Letak produk di tengah meja dan sebut namanya.'],
+  ['Jawab satu soalan',S,'Buka: Baca satu soalan pelanggan.\n\nJawab: Satu jawapan pendek sambil tunjuk produk.\n\nTutup: "Ada soalan lain? Tulis di komen."'],
+  ['Kapsyen untuk video buka kotak',K,'Akhirnya sampai.\n\nJom tengok apa ada di dalam. Tonton sampai habis, kemudian beritahu saya produk mana yang anda pilih.']]],
+ ['Poster Produk','#1e3358','#fff','#1e3358','#dd7449','Teks dan susun atur poster yang mudah dibaca',[
+  ['Poster satu produk',P,'Tajuk: Nama produk\n\nVisual: Satu produk sahaja di tengah.\n\nBaris akhir: Harga dan cara tempah.'],
+  ['Poster stok sudah sampai',P,'Tajuk: Stok sudah sampai\n\nVisual: Susunan produk di atas rak.\n\nBaris akhir: Mesej saya untuk simpanan anda.'],
+  ['Kapsyen pengiring poster',K,'Stok baharu sudah ada pada saya.\n\nNak saya simpankan satu? Balas dengan nama produk.']]],
+ ['Kempen Bulanan','#aa573a','#fff','#9a4829','#e0a043','Rancangan hantaran untuk setiap bulan',[
+  ['Pembuka kempen',K,'Bulan baharu, senarai baharu.\n\nMinggu ini saya kongsi satu produk setiap hari. Ikut sampai hujung minggu.'],
+  ['Poster hari terakhir',P,'Tajuk: Hari terakhir\n\nVisual: Produk kempen dan tarikh tutup yang besar.\n\nBaris akhir: Tempah sebelum malam ini.'],
+  ['Rumusan hujung bulan',S,'Buka: "Ini produk yang paling banyak ditanya bulan ini."\n\nTunjuk: Produk dan satu soalan yang kerap diterima.\n\nTutup: "Bulan depan nak saya kongsi apa?"']]]
+];
+// Gambar setiap bahan: tajuk bahan → nama fail dalam images/academy
+const PHOTO={
+ 'Kenalkan diri sebagai ejen':'set-sunnah','Kad kenalan ejen':'madu-hayya','Hari pertama saya':'habbatus-sauda',
+ 'Habbatus Sauda':'habbatus-sauda','Zaitun Gold':'zaitun-gold','Kelapa Dara':'kelapa-dara','Set Sunnah':'set-sunnah',
+ 'Madu Royal Sidr':'madu-royal-sidr','Madu Sumur Premium':'madu-sumur','Hayya Essence':'madu-hayya','Hayya Face Wash':'hayya-face-wash',
+ 'Habbatussauda dalam softgel':'habbatus-sauda','Madu dan sarapan pagi':'madu-hayya','Apa dalam beg kerja saya?':'kelapa-dara','Cara hidang madu':'madu-royal-sidr',
+ 'Balasan pertama di WhatsApp':'set-sunnah','Bila pelanggan kata mahal':'madu-royal-sidr','Susulan selepas tiga hari':'zaitun-gold',
+ 'Buka kotak dalam 20 saat':'madu-sumur','Jawab satu soalan':'hayya-face-wash','Kapsyen untuk video buka kotak':'madu-royal-sidr',
+ 'Poster satu produk':'madu-hayya','Poster stok sudah sampai':'set-sunnah','Kapsyen pengiring poster':'kelapa-dara',
+ 'Pembuka kempen':'madu-sumur','Poster hari terakhir':'zaitun-gold','Rumusan hujung bulan':'hayya-face-wash'};
+// Maklumat lengkap produk. Sumber: rayhanahmadu.com dan risalah Rayhanah. Setiap bahagian: [tajuk, isi]
+const DALIL={
+ "habbat": [
+  "فِي الْحَبَّةِ السَّوْدَاءِ شِفَاءٌ مِنْ كُلِّ دَاءٍ إِلاَّ السَّامَ",
+  "“Pada habbatussauda ada penyembuh bagi segala penyakit, kecuali maut.”",
+  "Hadis sahih, riwayat al-Bukhari, no. 5688",
+  "https://sunnah.com/bukhari:5688"
+ ],
+ "zaitun": [
+  "اِئْتَدِمُوا بِالزَّيْتِ وَادَّهِنُوا بِهِ فَإِنَّهُ مِنْ شَجَرَةٍ مُبَارَكَةٍ",
+  "“Jadikanlah minyak zaitun sebagai lauk dan sapulah dengannya, kerana ia daripada pokok yang diberkati.”",
+  "Riwayat Ibn Majah, no. 3319. Dinilai sahih oleh al-Albani",
+  "https://sunnah.com/ibnmajah:3319"
+ ],
+ "nur": [
+  "يُوقَدُ مِن شَجَرَةٍۢ مُّبَٰرَكَةٍۢ زَيْتُونَةٍۢ",
+  "“…dinyalakan dengan minyak dari pokok yang banyak manfaatnya, (iaitu) pokok zaitun…”",
+  "Surah an-Nur, 24:35 (sebahagian ayat)",
+  "https://quran.com/24/35"
+ ],
+ "madu": [
+  "يَخْرُجُ مِنۢ بُطُونِهَا شَرَابٌۭ مُّخْتَلِفٌ أَلْوَٰنُهُۥ فِيهِ شِفَآءٌۭ لِّلنَّاسِ",
+  "“…akan keluarlah dari dalam badannya minuman (madu) yang berlainan warnanya, yang mengandungi penawar bagi manusia (dari berbagai-bagai penyakit)…”",
+  "Surah an-Nahl, 16:69 (sebahagian ayat)",
+  "https://quran.com/16/69"
+ ],
+ "baik": [
+  "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُلُوا۟ مِن طَيِّبَٰتِ مَا رَزَقْنَٰكُمْ وَٱشْكُرُوا۟ لِلَّهِ إِن كُنتُمْ إِيَّاهُ تَعْبُدُونَ",
+  "“Wahai orang-orang yang beriman! Makanlah dari benda-benda yang baik (yang halal) yang telah Kami berikan kepada kamu, dan bersyukurlah kepada Allah, jika betul kamu hanya beribadat kepadanya.”",
+  "Surah al-Baqarah, 2:172",
+  "https://quran.com/2/172"
+ ],
+ "suci": [
+  "إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّٰبِينَ وَيُحِبُّ ٱلْمُتَطَهِّرِينَ",
+  "“Sesungguhnya Allah mengasihi orang-orang yang banyak bertaubat, dan mengasihi orang-orang yang sentiasa mensucikan diri.”",
+  "Surah al-Baqarah, 2:222 (sebahagian ayat)",
+  "https://quran.com/2/222"
+ ]
+};
+const PERAH='Minyak diperah sejuk (cold press), iaitu diperah secara mekanikal tanpa haba.\n\nTujuannya supaya nutrisi semula jadi minyak lebih terpelihara. Tiada bahan kimia ditambah.';
+const KAPSUL=x=>`Kulit softgel dibuat daripada gelatin bovine (lembu) yang halal.\n\n• Berat sebiji: 675 mg\n• Isi: 500 mg ${x}\n\nSoftgel menutup bau dan rasa minyak, dan setiap biji mempunyai sukatan yang sama.`;
+const SIMPAN='• Simpan di tempat kering dan sejuk, jauh daripada cahaya matahari.\n• Tutup botol dengan rapat setiap kali selepas guna.\n• Jangan tinggalkan dalam kereta yang panas.\n• Jauhkan daripada kanak-kanak.';
+const SIMPAN_MADU='• Simpan pada suhu bilik, jauh daripada cahaya matahari. Tidak perlu peti ais.\n• Guna sudu yang bersih dan kering.\n• Tutup dengan rapat selepas guna.\n• Madu asli boleh menghablur. Itu biasa, bukan tanda rosak.';
+const LUPUT='\n\nTarikh luput: ikut tarikh yang dicetak pada bungkusan.';
+const AWAS='Hamil, menyusu, ada penyakit, sedang makan ubat atau untuk kanak-kanak: tanya doktor atau ahli farmasi dahulu.';
+const AWAS_MADU='Jangan beri madu kepada bayi bawah 1 tahun. Pesakit kencing manis perlu tanya doktor dahulu.';
+const TUAI='Dituai secara semula jadi dengan cara tradisional. Tiada bahan kimia atau campuran bahan asing.\n\nMadu tidak melalui proses cold press. Proses itu hanya untuk minyak softgel.';
+const MADU_HARI='Ambil 1 sudu besar pada waktu pagi dan 1 sudu besar pada waktu malam, sebelum makan.\n\n'+AWAS_MADU;
+const W='https://www.rayhanahmadu.com/';
+const INFO={
+ 'Habbatus Sauda':{isi:[
+  ['Kelebihan dan manfaat','• Digunakan secara tradisional untuk kesihatan umum\n• Membantu menguatkan sistem imun\n• Membantu sistem pencernaan\n• Baik untuk kulit dan rambut\n• Mengandungi antioksidan semula jadi, termasuk thymoquinone'],
+  ['Asal usul','Minyak daripada biji jintan hitam (Nigella sativa).\n\nSumbernya dari Ethiopia dan India. Bijian ini sudah digunakan di Timur Tengah sejak ribuan tahun.'],
+  ['Proses cold press',PERAH],['Softgel daripada apa?',KAPSUL('minyak habbatussauda')],
+  ['Cara pengambilan','Ambil 2 biji pada waktu pagi, setiap hari selepas makan.\n\n'+AWAS],
+  ['Sebotol tahan berapa lama?','Kira-kira 60 hari.\n\n120 biji ÷ 2 biji sehari = 60 hari.'+LUPUT],
+  ['Cara penyimpanan',SIMPAN+'\n\nWarna softgel mungkin berbeza sedikit kerana minyaknya semula jadi.'],
+  ['Kelulusan','Berdaftar dengan KKM: MAL18036151TC.\nHalal JAKIM.']],dalil:['habbat'],url:W+'pages/habbatussauda-black-seed-oil'},
+ 'Zaitun Gold':{isi:[
+  ['Kelebihan dan manfaat','• Digunakan secara tradisional untuk mengekalkan kesihatan umum\n• Membantu pencernaan\n• Membantu menjaga kulit dan rambut\n• Sumber antioksidan dan vitamin E\n• Tinggi asid oleik, sejenis lemak tak tepu (75%)'],
+  ['Asal usul','Minyak zaitun extra virgin (Olea europaea) dari Sepanyol.'],
+  ['Proses cold press',PERAH],['Softgel daripada apa?',KAPSUL('minyak zaitun extra virgin')],
+  ['Cara pengambilan','Ambil 2 biji pada waktu pagi dan 2 biji pada waktu malam, setiap hari selepas makan.\n\n'+AWAS],
+  ['Sebotol tahan berapa lama?','Kira-kira 30 hari.\n\n120 biji ÷ 4 biji sehari = 30 hari.'+LUPUT],
+  ['Cara penyimpanan',SIMPAN],['Kelulusan','Berdaftar dengan KKM: MAL18056108TC.\nHalal JAKIM.']],dalil:['zaitun','nur'],url:W+'pages/zaitun-gold-virgin-olive-oil'},
+ 'Kelapa Dara':{isi:[
+  ['Kelebihan dan manfaat','• Memberi tenaga, kerana lemak MCFA mudah dihadam\n• Membantu sistem penghadaman\n• Membantu sistem imun\n• Baik untuk kulit\n• Mengandungi asid laurik (48.7%) dan vitamin E'],
+  ['Asal usul','Minyak kelapa dara (Cocos nucifera) dari Sri Lanka.'],
+  ['Proses cold press',PERAH],['Softgel daripada apa?',KAPSUL('minyak kelapa dara')],
+  ['Cara pengambilan','Ambil 2 hingga 3 biji pada waktu pagi dan 2 hingga 3 biji pada waktu malam, setiap hari selepas makan.\n\n'+AWAS],
+  ['Sebotol tahan berapa lama?','Kira-kira 20 hingga 30 hari.\n\n• 4 biji sehari: 30 hari\n• 6 biji sehari: 20 hari'+LUPUT],
+  ['Cara penyimpanan',SIMPAN],['Kelulusan','Berdaftar dengan KKM. Nombor MAL ada pada label botol.\nHalal JAKIM.']],dalil:['baik'],nota:'Ini ayat umum tentang makanan yang baik. Kami tidak menemui hadis sahih khusus tentang minyak kelapa, jadi jangan kata ia makanan sunnah.',url:W+'pages/kelapa-dara-virgin-coconut-oil'},
+ 'Set Sunnah':{isi:[
+  ['Kelebihan dan manfaat','• Dua minyak dalam satu set: habbatussauda dan zaitun\n• Digunakan secara tradisional untuk kesihatan umum\n• Membantu sistem imun dan pencernaan\n• Sumber antioksidan semula jadi\n• Sebahagian hasil jualan disalurkan kepada Cinta Gaza Malaysia'],
+  ['Asal usul','Habbatussauda: Ethiopia dan India.\nZaitun extra virgin: Sepanyol.'],
+  ['Proses cold press',PERAH],['Softgel daripada apa?',KAPSUL('minyak, sama ada habbatussauda atau zaitun')],
+  ['Cara pengambilan','Pagi, selepas makan: 2 biji Habbatus Sauda dan 2 biji Zaitun Gold.\n\nMalam, selepas makan: 2 biji Zaitun Gold.\n\n'+AWAS],
+  ['Satu set tahan berapa lama?','• Habbatus Sauda: kira-kira 60 hari\n• Zaitun Gold: kira-kira 30 hari\n\nZaitun Gold habis dahulu. Ingatkan pelanggan untuk tambah stok.'+LUPUT],
+  ['Cara penyimpanan',SIMPAN],['Kelulusan','Berdaftar dengan KKM:\n• Habbatus Sauda: MAL18036151TC\n• Zaitun Gold: MAL18056108TC\nHalal JAKIM.']],dalil:['habbat','zaitun'],url:W+'products/set-sunnah-habbat-zaitun'},
+ 'Madu Royal Sidr':{isi:[
+  ['Kelebihan dan manfaat','• Sumber tenaga segera daripada glukosa dan fruktosa\n• Mengandungi antioksidan semula jadi\n• Mengandungi vitamin dan mineral semula jadi\n• Tekstur halus dengan rasa lembut'],
+  ['Asal usul','Madu dari Lembah Hadramawt, Yaman.\n\nLebah mengumpul nektar bunga pokok Sidr, iaitu pokok bidara (Ziziphus spina-christi). Musim bunganya pendek, sebab itu bekalannya terhad.'],
+  ['Proses penghasilan',TUAI],['Cara pengambilan',MADU_HARI],
+  ['Sebotol tahan berapa lama?','Kira-kira 12 hari untuk seorang.\n\nAnggaran: 1 sudu besar lebih kurang 20 g, dua kali sehari, untuk botol 500 g.'+LUPUT],
+  ['Cara penyimpanan',SIMPAN_MADU],['Pengesahan','Diiktiraf MARDI dan diuji oleh SIRIM.']],dalil:['madu'],url:W+'pages/royal-sidr-yemeni-honey'},
+ 'Madu Sumur Premium':{isi:[
+  ['Kelebihan dan manfaat','• Sumber tenaga segera daripada glukosa dan fruktosa\n• Mengandungi antioksidan semula jadi\n• Mengandungi vitamin dan mineral semula jadi\n• Pekat dan gelap, dengan rasa karamel dan sedikit smoky'],
+  ['Asal usul','Madu dari Lembah Hadramawt, Yaman.\n\nLebah mengumpul nektar bunga pokok Sumur, sejenis akasia gurun (Acacia tortilis). Madu ini dituai dua hingga tiga kali setahun.'],
+  ['Proses penghasilan',TUAI],['Cara pengambilan',MADU_HARI],
+  ['Sebotol tahan berapa lama?','Kira-kira 12 hari untuk seorang.\n\nAnggaran: 1 sudu besar lebih kurang 20 g, dua kali sehari, untuk botol 500 g.'+LUPUT],
+  ['Cara penyimpanan',SIMPAN_MADU],['Pengesahan','Diiktiraf MARDI dan diuji oleh SIRIM.']],dalil:['madu'],url:W+'pages/sumur-premium-yemeni-honey'},
+ 'Hayya Essence':{isi:[
+  ['Kelebihan dan manfaat','• Sumber tenaga semula jadi\n• Mengandungi antioksidan, vitamin dan enzim\n• Tiada gula, sirap atau pengawet ditambah\n• Tekstur pekat dengan rasa yang kaya'],
+  ['Asal usul','Madu bunga Maraie dari Lembah Hadramawt, Yaman.'],
+  ['Proses penghasilan',TUAI],
+  ['Cara pengambilan','Makan terus, atau campur dengan roti, yogurt atau air suam.\n\nLaman rasmi belum menetapkan sukatan khusus untuk Hayya Essence.\n\n'+AWAS_MADU],
+  ['Sebalang tahan berapa lama?','Kira-kira 12 hari jika ambil 1 sudu besar sehari.\n\nAnggaran: 1 sudu besar lebih kurang 20 g, untuk balang 250 g.'+LUPUT],
+  ['Cara penyimpanan',SIMPAN_MADU]],dalil:['madu'],url:W+'products/madu-mariel-bloom'},
+ 'Hayya Face Wash':{isi:[
+  ['Kelebihan dan manfaat','• Membantu menanggalkan kotoran dan minyak berlebihan\n• Kulit rasa bersih dan segar selepas dicuci\n• Mudah digunakan setiap hari'],
+  ['Bahan utama','Sabun muka dengan habbatussauda dan madu.\n\nIni sabun buku, bukan softgel, jadi tiada maklumat cold press untuk produk ini.'],
+  ['Cara guna','1. Basahkan muka dengan air.\n2. Gosok sabun di tapak tangan sehingga berbuih.\n3. Sapu pada muka dengan lembut.\n4. Bilas dengan air bersih.\n\nGuna pagi dan malam, atau ikut keperluan. Untuk kegunaan luar sahaja. Berhenti guna jika kulit pedih atau merah.'],
+  ['Sebuku tahan berapa lama?','Laman rasmi tidak menyatakan tempohnya. Ia bergantung pada kekerapan guna dan cara simpan.'+LUPUT],
+  ['Cara penyimpanan','Simpan di tempat kering, jauh daripada cahaya matahari.\n\nToskan sabun selepas guna supaya tidak cepat lembik.']],dalil:['suci'],nota:'Ini ayat umum tentang kebersihan, bukan tentang sabun ini.',url:W+'products/hayya-facewash-'}};
+const PESAN='Jangan kata produk boleh merawat, menyembuhkan atau mencegah penyakit. Dalil di atas menyebut bahan secara umum, bukan jaminan untuk produk ini.';
+const infoText=m=>{const f=INFO[m[0]];return f&&!m[3]?'\n\n'+[...f.isi.map(([h,t])=>h.toUpperCase()+'\n'+t),...f.dalil.map(k=>'DALIL\n'+DALIL[k].slice(0,3).join('\n')),...(f.nota?[f.nota]:[]),'SUMBER\n'+f.url].join('\n\n'):''};
+const photo=m=>m[3]?m[3].src:`images/academy/${PHOTO[m[0]]||'set-sunnah'}.webp`;
+const thumb=m=>m[3]?.video?'<span class="play"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1l17 10L2 21z" fill="currentColor"/></svg></span>':`<img src="${esc(photo(m))}" alt="" width="56" height="56" loading="lazy">`;
+const youtube=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(u)&&u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/)?.[1];
+const shot=m=>{const x=m[3],u=esc(photo(m)),y=x?.link&&youtube(x.src);
+  return y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(m[0])}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+   :x?.link?`<a class="play big" href="${u}" target="_blank" rel="noopener">Tonton video <span class="arrow">↗</span></a>`
+   :x?.video?`<video src="${u}" controls playsinline preload="metadata"></video>`
+   :`<img class="${x?'full':''}" src="${u}" alt="${x?'Poster':'Gambar produk Rayhanah untuk'} ${esc(m[0])}">`};
+const GUIDE={
+ [R]:[['Kenal produk','Padankan nama dan warna label dengan gambar.'],['Simpan gambar','Hantar gambar bersama jawapan anda.'],['Semak sebelum jawab','Pastikan saiz dan kuantiti sama seperti pada label.']],
+ [K]:[['Pilih visual','Rakam botol dan softgel di atas meja.'],['Salin kapsyen','Tampal pada ruangan kapsyen TikTok.'],['Semak sebelum siar','Pastikan pautan produk yang betul dipilih.']],
+ [P]:[['Salin teks','Tampal dalam aplikasi reka bentuk anda.'],['Masukkan gambar','Guna satu gambar produk yang terang.'],['Semak sebelum siar','Pastikan harga dan nombor telefon betul.']],
+ [S]:[['Baca sekali','Biasakan ayat sebelum mula merakam.'],['Rakam menegak','Letak telefon pada aras mata.'],['Semak sebelum siar','Pastikan suara jelas dan pautan produk betul.']]};
+// Visual umum untuk kapsyen selain habbatussauda
+const VISUAL='Guna satu gambar anda atau produk yang terang.';
+
+// Senarai contoh, dipakai hanya sebelum Supabase disambung. Selepas itu urus event di academy-admin.html
+// tarikh, nama ringkas, nama penuh, warna, penerangan, mula, tamat, platform
+const EVENTS=[
+ ['2026-12-04','Taklimat','Taklimat','#8b2f2a','Taklimat untuk ejen Rayhanah.'],
+ ['2026-12-10','Kelas foto','Kelas foto','#43322b','Kelas mengambil gambar produk untuk ejen.'],
+ ['2026-12-17','TikTok Live','Bengkel TikTok Live','#16604f','Belajar cara buka sesi live, tunjuk produk dan jawab soalan pelanggan melalui demonstrasi bersama jurulatih Rayhanah.','20:00','21:30','Zoom'],
+ ['2026-12-19','Klinik jualan','Klinik jualan','#1e3358','Sesi untuk ejen bincangkan cabaran jualan.'],
+ ['2026-12-23','Sesi soal jawab','Sesi soal jawab','#1f3f9a','Bawa soalan anda tentang produk dan cara menjual.'],
+ ['2026-12-29','Kelas video','Kelas video','#9a4829','Kelas merakam video pendek untuk ejen.']
+].map(([date,short,name,color,text,start,end,platform=''])=>({id:date,date,short,name,color,text,start,end,platform,join:''}));
+/* ============ TAMAT KANDUNGAN ============ */
+
+const MEDIA=[]; // poster dan video yang dimuat naik superadmin
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const $=id=>document.getElementById(id), mod=n=>(n+7)%7, two=n=>String(n).padStart(2,'0');
+const MONTHS='Januari Februari Mac April Mei Jun Julai Ogos September Oktober November Disember'.split(' ');
+const DAYS='Ahad Isnin Selasa Rabu Khamis Jumaat Sabtu'.split(' ');
+const iso=d=>`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`;
+const toDate=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+
+/* ---- Ilustrasi cetakan: matahari, gunung bergaris, pokok ---- */
+const paint=(cv,ink,sun,wide,rad)=>{
+  const W=cv.clientWidth,H=cv.clientHeight; if(!W)return;
+  const r=Math.min(devicePixelRatio||1,2); cv.width=W*r; cv.height=H*r;
+  const g=cv.getContext('2d'); g.scale(r,r);
+  let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const u=wide?1.25:W/308, top=wide?H*.2:0, h=wide?H:H;
+  const paper='#f4dfba';
+  if(!wide){
+    g.fillStyle='#b3946a';g.fillRect(0,0,7*u,H);
+    g.strokeStyle='#8d6f49';g.lineWidth=.6*u;for(let x=1;x<7;x+=2){g.beginPath();g.moveTo(x*u,0);g.lineTo(x*u,H);g.stroke()}
+    g.save();g.beginPath();g.rect(7*u,0,W,H);g.clip();
+    g.strokeStyle=ink;g.lineWidth=1.1*u;g.strokeRect(10.5*u,10.5*u,W-20*u,H-20*u);
+  }
+  g.fillStyle=sun;g.beginPath();g.arc(W*(wide?.5:.515),wide?H*.74:H*.52,rad||(wide?Math.min(W*.24,170):59*u),0,7);g.fill();
+  const f=wide?Math.max(1,W/620):1;
+  const ridge=[
+    x=>.57+.06*Math.cos(x*7.2-5.6)+.012*Math.sin(x*21),
+    x=>.70+.055*Math.cos(x*6.4-.9)+.01*Math.sin(x*17),
+    x=>.845-.035*Math.sin(x*3.6)+.008*Math.sin(x*19)];
+  ridge.forEach((fn,i)=>{
+    const y=x=>{const v=fn(x/W*f);return wide?H*(v*.72+.26):H*v};
+    g.fillStyle=paper;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=3)g.lineTo(x,y(x));g.lineTo(W,H);g.fill();
+    g.strokeStyle=ink;g.lineCap='round';
+    g.lineWidth=[.55,.7,1.35][i]*u;g.beginPath();
+    const gap=[3.5,3.2,2.9][i]*u;
+    for(let x=0;x<W;x+=5.2*u)for(let yy=y(x)+3*u;yy<H;yy+=gap){
+      const a=x+rnd()*3*u,b=yy+Math.sin(x/(9*u)+yy/(14*u))*1.6*u;
+      g.moveTo(a,b);g.lineTo(a+(2.2+rnd()*2.6)*u,b+(rnd()-.5)*1.5*u)}
+    g.stroke();
+    g.lineWidth=.9*u;g.beginPath();
+    for(let x=0;x<W;x+=2.2*u){const t=y(x);g.moveTo(x,t+3*u);g.lineTo(x+(rnd()-.3)*3*u,t-rnd()*4*u)}
+    g.stroke();
+  });
+  const tree=(x,t)=>{g.lineWidth=(1.7+rnd()*1.3)*u;g.beginPath();g.moveTo(x,H);g.lineTo(x,t);
+    const n=(H-t)/(13*u);
+    for(let k=0;k<n;k++){const yy=t+(9+k*13)*u,l=(7+Math.min(k,5)*2.1)*u;
+      g.moveTo(x,yy+l*.9);g.lineTo(x-l,yy-l*.35);g.moveTo(x,yy+l*.9);g.lineTo(x+l,yy-l*.35)}
+    g.stroke()};
+  const side=wide?Math.min(W*.24,330):76*u,num=wide?Math.round(side/15):9;
+  for(let k=0;k<num;k++){const p=(k+rnd()*.7)/num;
+    tree((wide?0:9*u)+p*side,H*(.6+p*.17+rnd()*.12));
+    tree(W-p*side,H*(.6+p*.17+rnd()*.12))}
+  if(!wide)g.restore();
+};
+const GOLD='assets/logo-rayhanah-emas.png',DARK='assets/logo-rayhanah-burgundy.png';
+/* Landskap kulit: matahari, tiga lapis gunung dan pokok. v menukar bentuk supaya setiap buku berbeza sedikit */
+const scene=(cv,ink,sun,v)=>{
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  const r=Math.min(devicePixelRatio||1,2),g=cv.getContext('2d'),u=W/308;cv.width=W*r;cv.height=H*r;g.scale(r,r);
+  let seed=11+v*97;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const L=28*u,sx=L+(W-L)*[.5,.36,.62,.44,.56,.4,.6][v%7],sy=H*.6,R=50*u;
+  let q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#f9eccf');q.addColorStop(.62,'#f3d7a4');g.fillStyle=q;g.fillRect(0,0,W,H);
+  g.strokeStyle=sun;g.lineWidth=.8*u;for(const[k,a]of[[1.22,.5],[1.46,.3],[1.72,.16]]){g.globalAlpha=a;g.beginPath();g.arc(sx,sy,R*k,0,7);g.stroke()}
+  g.globalAlpha=1;q=g.createLinearGradient(0,sy-R,0,sy+R);q.addColorStop(0,sun);q.addColorStop(1,'#efb766');g.fillStyle=q;g.beginPath();g.arc(sx,sy,R,0,7);g.fill();
+  const p=v*1.3,ridge=[
+    x=>.655+.04*Math.cos(x*6.4+p)+.012*Math.sin(x*15+p),
+    x=>.745+.042*Math.cos(x*5.2+2.4+p)+.01*Math.sin(x*13),
+    x=>.845+.03*Math.cos(x*4.4+4.4+p)+.006*Math.sin(x*17)];
+  ridge.forEach((fn,i)=>{
+    const y=x=>H*fn(x/W),path=()=>{g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+2;x+=2)g.lineTo(x,y(x));g.lineTo(W+2,H);g.closePath()};
+    path();g.fillStyle='#f3d7a4';g.fill();g.globalAlpha=[.3,.58,.9][i];g.fillStyle=ink;g.fill();
+    // garis kontur halus yang mengikut bentuk gunung
+    g.save();path();g.clip();g.strokeStyle='#f7e6c4';g.lineWidth=.7*u;g.globalAlpha=[.5,.34,.2][i];
+    for(let k=1;k<9;k++){g.beginPath();for(let x=0;x<=W+3;x+=3){const yy=y(x)+k*(7+k*.9)*u+Math.sin(x/(26*u)+k)*1.6*u;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}
+    g.restore();g.globalAlpha=.9;g.strokeStyle='#e3bd78';g.lineWidth=u;g.beginPath();for(let x=0;x<=W+2;x+=2)x?g.lineTo(x,y(x)):g.moveTo(x,y(x));g.stroke();g.globalAlpha=1});
+  // pokok: siluet berlapis, tinggi di tepi dan rendah ke tengah
+  const tree=(x,h)=>{const b=H+4*u,w=h*.2;g.fillStyle=ink;g.fillRect(x-.8*u,b-h,1.6*u,h);
+    for(let k=0;k<7;k++){const t=k/7,yy=b-h+h*t*.94,ww=w*(.24+t*.86);g.beginPath();g.moveTo(x,yy);g.quadraticCurveTo(x+ww*.35,yy+h*.1,x+ww,yy+h*.19);g.quadraticCurveTo(x,yy+h*.145,x-ww,yy+h*.19);g.quadraticCurveTo(x-ww*.35,yy+h*.1,x,yy);g.fill()}
+    g.globalAlpha=.3;g.strokeStyle='#f0cf8e';g.lineWidth=.6*u;g.beginPath();g.moveTo(x,b-h+3*u);g.lineTo(x,b);g.stroke();g.globalAlpha=1};
+  for(const[d,h]of[[4,128],[25,100],[44,78],[60,56]])for(const side of[0,1])tree(side?W-(d+rnd()*7)*u:L+(d+rnd()*7)*u,(h+rnd()*22)*u);
+  g.strokeStyle=ink;g.lineWidth=1.1*u;g.lineCap='round';for(const[dx,dy,z]of[[-64,-34,5],[-50,-44,3.6],[66,-28,4.2]]){const x=Math.max(L+30*u,Math.min(W-30*u,sx+dx*u)),y=sy+dy*u;g.beginPath();g.moveTo(x-z*u,y-z*.5*u);g.quadraticCurveTo(x-z*.3*u,y-z*.7*u,x,y);g.quadraticCurveTo(x+z*.3*u,y-z*.7*u,x+z*u,y-z*.5*u);g.stroke()}
+};
+const coverHTML=(big,small='')=>`<canvas aria-hidden="true"></canvas><i class="logo" role="img" aria-label="Rayhanah"></i><strong>${big}</strong>${small?`<span>${small}</span>`:''}`;
+const drawBook=(el,i)=>scene(el.querySelector('canvas'),BOOKS[i][3],BOOKS[i][4],i);
+const drawEvent=()=>{if(ev)scene($('evCover').querySelector('canvas'),ev.color,'#dd7449',+ev.date.slice(8)%7)};
+const setBook=(el,i)=>{el.style.setProperty('--c',BOOKS[i][1]);el.style.setProperty('--k',BOOKS[i][3]);el.innerHTML=coverHTML(BOOKS[i][0]);drawBook(el,i)};
+
+/* ---- Rak buku ---- */
+let cur=2,item=0,type='',shown=[];
+let sp=0; // muka surat yang dibuka dalam bahan semasa
+const shelf=()=>{
+  let out='';
+  for(let o=-10;o<=10;o++){
+    const i=mod((cur+o)%7),b=BOOKS[i],d=Math.abs(o);
+    if(!o){out+=`<div class="cover" id="hero" style="--c:${b[1]};--k:${b[3]}">${coverHTML(b[0])}</div>`;continue}
+    out+=`<button class="spine" data-o="${o}" ${d>3?'tabindex="-1" aria-hidden="true"':`aria-label="Pilih buku ${b[0]}"`} style="--w:${71-5*d};--h:${440-26*d};--c:${b[1]};--t:${i===4?'#750d25':'#ecd3a0'}"><i>${two(i+1)}</i><b>${b[0].toUpperCase()}</b><img src="${i===4?DARK:GOLD}" alt="" draggable="false"></button>`;
+  }
+  $('shelf').innerHTML=out;drawBook($('hero'),cur);
+};
+/* Kesan gelongsor: setiap buku bergerak dari tempat lama ke tempat baharu,
+   buku tengah menutup jadi tulang, buku pilihan terbuka jadi kulit. */
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const EASE={duration:620,easing:'cubic-bezier(.22,.8,.24,1)'};
+const mid=el=>{const r=el.getBoundingClientRect();return r.left+r.width/2};
+const slide=(dir,render)=>{
+  const box=$('shelf');
+  if(calm.matches||!box.children.length){box.style.transform='';render();return}
+  box.querySelectorAll('.ghost').forEach(g=>g.remove());
+  const old=[...box.children],x0=old.map(mid),size=old.map(e=>[e.offsetWidth,e.offsetHeight]);
+  box.style.transform='';
+  render();
+  const now=[...box.children],x1=now.map(mid),left=box.getBoundingClientRect().left;
+  const ghost=(el,from,to,size,end)=>{ // salinan buku lama yang bergerak keluar
+    el.removeAttribute('id');el.classList.add('ghost');el.setAttribute('aria-hidden','true');el.tabIndex=-1;
+    el.style.left=to-left-size[0]/2+'px';el.style.top=now[10].offsetTop+(now[10].offsetHeight-size[1])/2+'px';
+    box.append(el);
+    el.animate([{transform:`translateX(${from-to}px)`,opacity:1},{opacity:1,offset:.45},{transform:end,opacity:0}],EASE).onfinish=()=>el.remove()};
+  now.forEach((el,k)=>{
+    const j=k+dir,has=j>=0&&j<=20;
+    if(k===10){
+      const sx=size[j][0]/el.offsetWidth;
+      el.animate([{transform:`perspective(1200px) translateX(${x0[j]-x1[k]}px) rotateY(${dir>0?-60:60}deg) scale(${sx*1.6},.9)`,opacity:0},{opacity:1,offset:.35},{transform:'perspective(1200px)',opacity:1}],EASE);
+    }else el.animate([{transform:`translateX(${has?x0[j]-x1[k]:dir*40}px)`,opacity:has&&j!==10?1:0},{transform:'none',opacity:1}],EASE);
+  });
+  const c=10-dir; // tempat baharu untuk buku tengah yang lama
+  if(now[c])ghost(old[10],x0[10],x1[c],size[10],`perspective(1200px) rotateY(${dir>0?60:-60}deg) scale(${now[c].offsetWidth/size[10][0]*1.6},.9)`);
+  ghost(old[10+dir],x0[10+dir],x1[10],size[10+dir],'none');
+  for(const id of ['name','desc'])$(id).animate([{transform:`translateX(${dir>0?44:-44}px)`,opacity:0},{transform:'none',opacity:1}],EASE);
+};
+const go=(i,dir)=>{
+  cur=mod(i%7);item=sp=0;type='';$('q').value='';
+  dir?slide(dir,shelf):shelf();
+  const b=BOOKS[cur];
+  $('name').textContent=$('bookName').textContent=b[0];$('desc').textContent=b[5];
+  $('crumb').textContent=`Rak buku / Koleksi ${two(cur+1)}`;
+  setBook($('bookCover'),cur);
+  list();page();
+};
+$('prev').onclick=()=>go(cur-1,-1);
+$('next').onclick=()=>go(cur+1,1);
+// Seret dengan jari atau tetikus: rak ikut bergerak, kemudian buku bertukar bila dilepaskan
+let sx=0,held=false,swiped=false;
+const drag=dx=>$('shelf').style.transform=dx?`translateX(${dx}px)`:'';
+$('shelf').onpointerdown=e=>{if(e.button||!e.isPrimary)return;held=true;swiped=false;sx=e.clientX};
+addEventListener('pointermove',e=>{if(!held||!e.isPrimary)return;const dx=e.clientX-sx;
+  if(!swiped&&Math.abs(dx)>8){swiped=true;$('shelf').classList.add('drag')}
+  if(swiped)drag(Math.max(-150,Math.min(150,dx*.8)))});
+const drop=e=>{if(!held||!e.isPrimary)return;held=false;$('shelf').classList.remove('drag');if(!swiped)return;
+  setTimeout(()=>swiped=false,60);
+  const dx=e.clientX-sx;
+  if(e.type==='pointerup'&&Math.abs(dx)>40)return go(cur+(dx<0?1:-1),dx<0?1:-1);
+  const from=$('shelf').style.transform;drag(0);if(!calm.matches)$('shelf').animate([{transform:from},{transform:'none'}],{duration:260,easing:'ease-out'})};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+$('shelf').onclick=e=>{if(swiped)return;const s=e.target.closest('.spine');if(s){const o=+s.dataset.o;go(cur+o+14,o)}else if(e.target.closest('.cover'))$('bahan').scrollIntoView()};
+$('start').onclick=()=>go(0);
+
+/* ---- Kesan selak buku ---- */
+const kindOf=m=>m[3].video?'Video':'Poster';
+// Salinan muka surat untuk belakang helaian: gambar sahaja, supaya video tidak dimuat dua kali
+const backOf=(pg,m)=>{
+  const c=pg.cloneNode(true),f=c.querySelector('iframe,video');c.inert=true;c.setAttribute('aria-hidden','true');
+  if(f){const y=m[3].link&&youtube(m[3].src),d=document.createElement(y?'img':'div');if(y){d.src=`https://i.ytimg.com/vi/${y}/hqdefault.jpg`;d.alt=''}else d.className='play big';f.replaceWith(d)}
+  return c;
+};
+const phone=matchMedia('(max-width:820px)');
+const flips=new WeakMap();
+// Selak buku bk daripada muka surat lama kepada nodes. dir 1 ke depan, -1 ke belakang
+const flip=(bk,nodes,dir,m)=>{
+  flips.get(bk)?.();
+  const old=[...bk.children],focus=bk.contains(document.activeElement);
+  old.forEach(e=>e.querySelector('video')?.pause());
+  if(calm.matches||!old.length)bk.replaceChildren(...nodes);
+  else{
+    const T={duration:850,easing:'cubic-bezier(.45,.05,.3,1)',fill:'both'},go=(el,a,b)=>el.animate([{transform:`rotateY(${a}deg)`},{transform:`rotateY(${b}deg)`}],T);
+    let a;const gone=[...old];old.forEach(e=>e.inert=true);
+    if(phone.matches){ // telefon: satu helaian penuh
+      if(dir>0){bk.prepend(...nodes);old.forEach(e=>a=go(e,0,-105))}
+      else{bk.append(...nodes);nodes.forEach(e=>a=go(e,-105,0))}
+    }else{
+      bk.prepend(...nodes);
+      const back=backOf(nodes[dir>0?0:1],m);bk.append(back);gone.push(back);
+      a=go(old[dir>0?1:0],0,dir>0?-180:180);go(back,dir>0?180:-180,0);
+    }
+    const end=()=>{flips.delete(bk);gone.forEach(e=>e.remove());nodes.forEach(e=>e.getAnimations().forEach(x=>x.cancel()))};
+    flips.set(bk,end);a.onfinish=()=>flips.get(bk)===end&&end();
+  }
+  if(focus)nodes.at(-1).querySelector('.fwd')?.focus({preventScroll:true});
+  if(phone.matches&&bk.getBoundingClientRect().top<100)bk.scrollIntoView({behavior:calm.matches?'auto':'smooth'});
+};
+// Tekan sebelah kanan: ke depan. Sebelah kiri: ke belakang. Leret di telefon pun sama.
+const tapTurn=(box,step)=>{
+  box.addEventListener('click',e=>{
+    const bk=e.target.closest('.vbook');if(!bk||e.target.closest('a,button,video,.vid img')||String(getSelection()))return;
+    const r=bk.getBoundingClientRect();step(e.clientX>r.left+r.width/2?1:-1)});
+  let s=null;
+  box.addEventListener('touchstart',e=>{s=e.target.closest('.pg')&&e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+  box.addEventListener('touchend',e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s[0],dy=t.clientY-s[1];s=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
+};
+/* ---- Senarai bahan ---- */
+const list=()=>{
+  const b=BOOKS[cur],all=b[6],q=$('q').value.trim().toLowerCase();
+  $('filters').innerHTML=[['',`Semua (${all.length})`],...[R,P,V,K,S].filter(t=>all.some(m=>m[1]===t)).map(t=>[t,t])]
+    
+    .map(([v,l])=>`<button data-t="${v}" aria-pressed="${v===type}">${l}</button>`).join('');
+  shown=all.map((m,i)=>[m,i]).filter(([m])=>(!type||m[1]===type)&&(m[0]+' '+m[2]+infoText(m)).toLowerCase().includes(q));
+  $('rows').innerHTML=shown.map(([m,i])=>`<button data-i="${i}" aria-pressed="${i===item}"><span class="label">${two(i+1)}</span>${thumb(m)}<h3>${esc(m[0])}</h3><span class="label type">${m[1]}</span><span class="arrow">→</span></button>`).join('')
+    ||'<p class="none">Tiada bahan sepadan. Cuba tajuk lain atau pilih Semua.</p>';
+  $('count').textContent=b[7]>all.length?`Pratonton ${all.length} daripada ${b[7]} bahan dalam buku ini.`:`${all.length} bahan dalam buku ini.`;
+};
+$('q').oninput=list;
+$('filters').onclick=e=>{const b=e.target.closest('button');if(b){type=b.dataset.t;list()}};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const to=+b.dataset.i,dir=to<item?-1:1,q=$('q').value.trim().toLowerCase(),same=to===item;
+  // Jika carian ada dalam satu bahagian sahaja, terus buka muka surat itu
+  const s=q?Math.max(0,spreads(to).findIndex(x=>x.find.includes(q))):0;
+  if(!same||s!==sp){item=to;sp=s;list();page(dir)}
+  $('halaman').scrollIntoView()};
+
+/* ---- Buku maklumat: muka pertama ialah bahan, muka berikutnya maklumat lengkap produk ---- */
+const blocks=m=>{
+  const f=!m[3]&&INFO[m[0]];if(!f)return[];
+  return[...f.isi.map(([h,t],i)=>({h,find:h+' '+t,html:`<h3>${esc(h)}</h3><p>${esc(t)}</p><button class="link" data-c="${i}">Salin bahagian ini</button>`})),
+   ...f.dalil.map((k,i)=>{const[a,t,s,u]=DALIL[k];return{h:'Dalil',find:t+' '+s,html:`<h3>Dalil</h3><p lang="ar" dir="rtl">${esc(a)}</p><p>${esc(t)}</p><a class="link" href="${u}" target="_blank" rel="noopener">${esc(s)} <span class="arrow">↗</span></a>${f.nota&&i===f.dalil.length-1?`<p class="nota">${esc(f.nota)}</p>`:''}`}}),
+   {h:'Pesanan untuk ejen',find:'',html:`<h3>Pesanan untuk ejen</h3><p>${PESAN}</p><a class="link" href="${f.url}" target="_blank" rel="noopener">Sumber: rayhanahmadu.com <span class="arrow">↗</span></a>`}];
+};
+const sect=b=>`<section class="sect">${b.html}</section>`;
+// Susun bahagian ke dalam muka surat mengikut tinggi sebenar, supaya tiada teks terpotong
+const spreads=i=>{
+  const m=BOOKS[cur][6][i],bs=blocks(m),one=phone.matches,out=[{h:m[0],find:(m[0]+' '+m[2]).toLowerCase(),pages:null}];
+  if(one&&!m[3])out.push({h:'Cara guna',find:'',guide:true}); // telefon: panduan jadi muka sendiri
+  if(!bs.length)return out;
+  const u=document.createElement('div');u.className='pg ukur';u.style.width=$('halaman').clientWidth/(one?1:2)+'px';u.style.minHeight=0;$('halaman').append(u);
+  const pages=[];let now=[];
+  const room=()=>one?580:pages.length%2?500:650; // muka kanan perlu ruang untuk butang selak
+  for(const b of bs){
+    u.innerHTML=[...now,b].map(sect).join('');
+    if(now.length&&u.scrollHeight-60>room()){pages.push(now);now=[]}
+    now.push(b)}
+  pages.push(now);u.remove();
+  for(let k=0;k<pages.length;k+=one?1:2){const p=pages.slice(k,k+(one?1:2));out.push({h:p[0][0].h,find:p.flat().map(b=>b.find).join(' ').toLowerCase(),pages:p})}
+  return out;
+};
+const cover=(m,all)=>{
+  const b=BOOKS[cur],v=b[6].findIndex(z=>z[3]),copyTxt=m[1]===K?'Salin kapsyen':m[1]===P?'Salin teks poster':m[1]===R?'Salin fakta produk':'Salin skrip',seen=new Set();
+  const toc=all.flatMap((s,k)=>(s.pages||[]).flat().filter(b=>!seen.has(b.h)&&seen.add(b.h)).map(b=>`<button data-s="${k}">${esc(b.h)}</button>`)).join('')+(v<0?'':`<button class="on" data-i="${v}">▶ Video dan poster (${b[6].length-v})</button>`);
+  const acts=m[2]?`<div class="acts"><button class="btn" data-copy>${copyTxt}</button><button class="link" data-save>Muat turun .txt <span class="arrow">↓</span></button></div>`:'';
+  return[`<p class="label">${two(cur+1)} / ${esc(b[0])} / ${m[1]}</p><h2>${esc(m[0])}</h2>
+    <div class="show"><figure><div>${shot(m)}</div><a class="link" href="${photo(m)}" download>Simpan gambar <span class="arrow">↓</span></a></figure><p class="text">${esc(m[2])}</p></div>${phone.matches?acts:''}
+    ${toc?`<div class="toc"><p class="label">Terus ke</p><div>${toc}</div></div>`:''}`,
+   `<p class="label">Panduan ejen</p><h2>Cara guna</h2><ol class="steps">${GUIDE[m[1]].map((s,i)=>`<li><span class="label">${two(i+1)}</span><div><b>${s[0]}</b>${m[1]===K&&!i&&!/softgel/i.test(m[2])?VISUAL:s[1]}</div></li>`).join('')}</ol>${phone.matches?'':acts}`];
+};
+// Muka video atau poster: kiri bahan penuh, kanan tajuk, kapsyen dan nombor
+const clip=m=>{
+  const x=m[3],u=esc(x.src),all=BOOKS[cur][6],set=all.filter(z=>z[3]),k=set.indexOf(m);
+  return[x.link||!x.video?shot(m):`<video src="${u}#t=0.1" controls playsinline preload="metadata"></video>`,
+   `<p class="label">${kindOf(m)} / ${k+1} daripada ${set.length}</p><h2>${esc(m[0])}</h2>${m[2]?`<p class="cap">${esc(m[2])}</p>`:''}
+    <div class="acts">${m[2]?'<button class="btn" data-copy>Salin kapsyen</button>':''}<a class="link" href="${x.link?u:u+'?download='}" target="_blank" rel="noopener">${x.link?'Buka video':x.video?'Simpan video':'Simpan poster'} <span class="arrow">${x.link?'↗':'↓'}</span></a></div>`,
+   set.length>1?`<div class="nums">${set.map((z,j)=>`<button data-i="${all.indexOf(z)}"${z===m?' aria-current="true"':''} aria-label="${kindOf(z)} ${j+1}: ${esc(z[0])}">${j+1}</button>`).join('')}</div>`:''];
+};
+const sheets=()=>{
+  const list=BOOKS[cur][6],m=list[item],all=spreads(item);sp=Math.min(sp,all.length-1);
+  const s=all[sp],n=all.length,last=sp===n-1,nm=list[(item+1)%list.length],prev=sp||item,film=m[3]&&clip(m);
+  const foot=`<div class="foot">${film?film[2]:n>1?`<div class="nums">${all.map((z,k)=>`<button data-s="${k}"${k===sp?' aria-current="true"':''} aria-label="Muka ${k+1}: ${esc(z.h)}">${k+1}</button>`).join('')}</div>`:''}
+    <div class="turns">${prev?'<button class="link" data-step="-1"><span class="arrow">←</span> Sebelum</button>':''}<button class="link fwd" data-step="1"><span><small>${last?(item===list.length-1?'Kembali ke awal':nm[3]?kindOf(nm)+' seterusnya':nm[1]===R?'Produk seterusnya':'Bahan seterusnya'):'Seterusnya'}</small>${esc(last?nm[0]:all[sp+1].h)}</span> <span class="arrow">→</span></button></div></div>`;
+  const mk=(c,x)=>{const d=document.createElement('div');d.className='pg '+c;d.innerHTML=x;return d};
+  if(film)return[mk('l vid',film[0]),mk('r more',film[1]+foot)];
+  if(!s.pages){const[a,b]=cover(m,all);if(phone.matches)return[mk('r more solo',(s.guide?b:a)+foot)];return[mk('l',a),mk('r more',b+foot)]}
+  const name=`<p class="label">${esc(m[0])}</p>`,no=`<p class="label">Muka ${sp+1} daripada ${n}</p>`;
+  if(phone.matches)return[mk('r more solo',`<p class="label">${esc(m[0])} / Muka ${sp+1} daripada ${n}</p>`+s.pages[0].map(sect).join('')+foot)];
+  return[mk('l',name+s.pages[0].map(sect).join('')),mk('r more',no+(s.pages[1]?s.pages[1].map(sect).join(''):`<div class="fill"><img src="${esc(photo(m))}" alt=""></div>`)+foot)];
+};
+const step=d=>{
+  const n=BOOKS[cur][6].length,was=item;let s=sp+d;
+  if(s<0){if(!item)return;item--;s=1e3}else if(s>=spreads(item).length){item=(item+1)%n;s=0}
+  sp=s;if(item!==was)list();page(d);
+};
+phone.addEventListener('change',()=>page());
+const page=dir=>{
+  const bk=$('halaman');flips.get(bk)?.();
+  const nodes=sheets();
+  dir?flip(bk,nodes,dir,BOOKS[cur][6][item]):bk.replaceChildren(...nodes);
+};
+let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)};
+const copy=async(s,ok)=>{
+  try{await navigator.clipboard.writeText(s);toast(ok)}
+  catch{const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();
+    const done=document.execCommand('copy');t.remove();toast(done?ok:'Tidak dapat menyalin. Tekan lama pada teks untuk salin.')}
+};
+const saveTxt=()=>{const m=BOOKS[cur][6][item],a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([m[0]+'\n\n'+m[2]+infoText(m)],{type:'text/plain;charset=utf-8'}));
+  a.download=m[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('halaman').onclick=e=>{
+  const b=e.target.closest('button'),m=BOOKS[cur][6][item],d=b?.dataset;if(!b)return;
+  if('copy'in d)copy(m[2],'Teks sudah disalin');
+  else if('save'in d)saveTxt();
+  else if(d.c){const[h,t]=INFO[m[0]].isi[d.c];copy(m[0]+': '+h+'\n\n'+t,'Bahagian ini sudah disalin')}
+  else if(d.step)step(+d.step);
+  else if(d.i){const to=+d.i,dir=to>item?1:-1;if(to!==item){item=to;sp=0;list();page(dir)}}
+  else if(d.s&&+d.s!==sp){const dir=+d.s>sp?1:-1;sp=+d.s;page(dir)}
+};
+tapTurn($('halaman'),step);
+
+/* ---- Kalendar ---- */
+const at=(e,t)=>new Date(`${e.date}T${t}:00+08:00`);
+const state=e=>{
+  const now=new Date(),t=iso(now);
+  if(e.start){if(now<at(e,e.start))return'soon';if(e.end)return now>at(e,e.end)?'past':'live'}
+  return e.date<t?'past':e.date===t?'today':'soon'};
+const SAY={past:'Telah berlangsung',live:'● Sedang berlangsung',today:'Hari ini',soon:'Akan datang'};
+const badge=e=>`<span class="status ${state(e)}">${SAY[state(e)]}</span>`;
+const clock=e=>{ // 20:00 dan 21:30 jadi "8.00 – 9.30 malam"
+  if(!e.start)return'';
+  const f=t=>{const h=+t.slice(0,2);return[`${h%12||12}.${t.slice(3,5)}`,h<12?'pagi':h<14?'tengah hari':h<19?'petang':'malam']},a=f(e.start),b=e.end&&f(e.end);
+  return b?`${a[0]}${a[1]===b[1]?'':' '+a[1]} – ${b[0]} ${b[1]}`:a.join(' ')};
+let ev,view;
+const setEv=e=>{ev=e;view=ev?toDate(ev.date):new Date();view.setDate(1)};
+const first=()=>EVENTS.find(e=>'#acara-'+e.id===location.hash)||EVENTS.find(e=>state(e)!=='past')||EVENTS.at(-1);
+setEv(first());
+// [dakwat, matahari] pemandangan setiap bulan, Januari hingga Disember
+const SKY=[['#1e3358','#e0a043'],['#8b2f2a','#e0a043'],['#16604f','#dd7449'],['#1f3f9a','#e0a043'],['#6b4a22','#c9562f'],['#16604f','#e0a043'],['#1e3358','#dd7449'],['#8b2f2a','#dd7449'],['#1f3f9a','#dd7449'],['#9a4829','#e0a043'],['#43322b','#dd7449'],['#1f3f9a','#dd7449']];
+const sky=()=>paint($('sky'),...SKY[view.getMonth()],true,$('sky').clientHeight*.36);
+// Teks gelap jika superadmin pilih warna acara yang cerah
+const tint=c=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return `--c:${esc(c)};--t:${r*.299+g*.587+b*.114>150?'#212a3d':'#fff'}`};
+const tile=e=>`<span class="leafd" style="${tint(e.color)}"><small>${MONTHS[+e.date.slice(5,7)-1].slice(0,3)}</small>${+e.date.slice(8)}</span>`;
+const cal=()=>{
+  const y=view.getFullYear(),m=view.getMonth(),lead=(view.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),now=iso(new Date());
+  $('month').textContent=`${MONTHS[m]} ${y}`;
+  let out='Isn Sel Rab Kha Jum Sab Ahd'.split(' ').map(d=>`<div class="label">${d}</div>`).join('')+'<div class="day"></div>'.repeat(lead);
+  for(let d=1;d<=n;d++){const k=`${y}-${two(m+1)}-${two(d)}`,on=EVENTS.filter(x=>x.date===k),e=on[0],c='day'+(k===now?' now':'')+((lead+d)%7===0?' ahad':'');
+    out+=e?`<button class="${c}" style="${tint(e.color)}" data-d="${esc(e.id)}" aria-pressed="${on.includes(ev)}" aria-label="${d} ${MONTHS[m]}, ${on.map(x=>esc(x.name)).join(', ')}">${d}<small>${esc(e.short)}${on.length>1?' +'+(on.length-1):''}</small></button>`:`<div class="${c}">${d}</div>`}
+  $('grid').innerHTML=out+'<div class="day"></div>'.repeat((7-(lead+n)%7)%7);
+  sky();
+};
+const event=()=>{
+  $('acara').hidden=!ev;
+  if(!ev){$('side').innerHTML='<h3>Belum ada acara</h3><p>Acara baharu akan dipaparkan di sini.</p>';return}
+  const d=toDate(ev.date),day=`${d.getDate()} ${MONTHS[d.getMonth()]}`,k=EVENTS.indexOf(ev),after=EVENTS.slice(k+1,k+3);
+  const time=clock(ev),place=esc(ev.platform),media=MEDIA.filter(x=>x.m[3].event===ev.id);
+  $('side').innerHTML=`<div class="pickd">${tile(ev)}<div><p class="label">${DAYS[d.getDay()]}</p>${badge(ev)}</div></div><h3>${esc(ev.name)}</h3><p>${[time,place].filter(Boolean).join(' &nbsp;•&nbsp; ')||'Masa dan platform akan dimaklumkan'}</p>
+    <a class="btn" href="#acara">Lihat butiran <span class="arrow">→</span></a>
+    <div class="next"><p class="label" style="margin:0;color:var(--blue)">Acara seterusnya</p>${after.map(e=>`<button data-d="${esc(e.id)}">${tile(e)}${esc(e.name)}<span class="arrow" style="color:var(--blue)">→</span></button>`).join('')||'<p>Tiada acara lain dijadualkan buat masa ini.</p>'}</div>`;
+  $('ev').innerHTML=`${badge(ev)}<h2>${esc(ev.name)}</h2><p class="lead">${esc(ev.text)}</p><dl>
+    <div><dt class="label">Tarikh</dt><dd>${DAYS[d.getDay()]}, ${day} ${d.getFullYear()}</dd></div>
+    <div><dt class="label">Masa</dt><dd>${time?time+' (waktu Malaysia)':'Akan dimaklumkan'}</dd></div>
+    <div><dt class="label">Platform</dt><dd>${place||'Akan dimaklumkan'}</dd></div>
+    ${/tiktok/i.test(ev.name)?'<div><dt class="label">Bahan rujukan</dt><dd><a class="link" style="font-weight:400" href="#bahan" id="ref">Media Sosial / Skrip video <span class="arrow">→</span></a></dd></div>':''}</dl>
+    ${media.length?`<div class="gallery"><p class="label">Poster dan video acara</p><div>${media.map(x=>`<button data-m="${MEDIA.indexOf(x)}">${thumb(x.m)}<span>${esc(x.m[0])}</span></button>`).join('')}</div></div>`:''}
+    <div class="acts">${/^https:\/\//i.test(ev.join)&&state(ev)!=='past'?`<a class="btn" href="${esc(ev.join)}" target="_blank" rel="noopener">Sertai ${place||'sesi'} <span class="arrow">→</span></a>`:''}<button class="link" id="share">Salin pautan acara</button></div>`;
+  $('evCover').style.cssText='--c:'+ev.color+';--k:'+ev.color;$('evCover').innerHTML=coverHTML(esc(ev.short),`Acara / ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`);drawEvent();
+  $('share').onclick=()=>copy(location.href.split('#')[0]+'#acara-'+ev.id,'Pautan acara sudah disalin');
+  if($('ref'))$('ref').onclick=()=>{go(2);type=S;list()};
+};
+const choose=e=>{const b=e.target.closest('[data-d]');if(!b)return;setEv(EVENTS.find(x=>x.id===b.dataset.d));cal();event()};
+$('grid').onclick=$('side').onclick=choose;
+$('ev').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const x=MEDIA[b.dataset.m];go(x.book);item=BOOKS[x.book][6].indexOf(x.m);sp=0;list();page();$('halaman').scrollIntoView()};
+const turn=(d,x)=>{view=d;cal();const g=$('grid');g.style.setProperty('--dx',x*28+'px');g.classList.remove('in');void g.offsetWidth;g.classList.add('in')};
+const hop=n=>turn(new Date(view.getFullYear(),view.getMonth()+n,1),n);
+$('mPrev').onclick=()=>hop(-1);
+$('mNext').onclick=()=>hop(1);
+$('today').onclick=()=>{const n=new Date();turn(new Date(n.getFullYear(),n.getMonth(),1),0)};
+
+/* ---- Event dan media daripada Supabase (diurus di academy-admin.html) ---- */
+const sync=async()=>{
+  const c=window.ACADEMY||{};if(!c.url||!c.key)return; // belum disambung: guna senarai contoh di atas
+  const base=c.url.replace(/\/$/,'');
+  try{
+    const get=async q=>{const r=await fetch(base+'/rest/v1/'+q,{headers:{apikey:c.key}});if(!r.ok)throw Error('Supabase '+r.status);return r.json()};
+    const[rows,media]=await Promise.all([get('academy_events?select=*&order=event_date,start_time'),get('academy_media?select=*&order=created_at.desc')]),keep=item&&BOOKS[cur][6][item];
+    EVENTS.splice(0,EVENTS.length,...rows.map(e=>({id:e.id,date:e.event_date,short:e.short_name,name:e.name,color:e.color,text:e.description,start:e.start_time?.slice(0,5),end:e.end_time?.slice(0,5),platform:e.platform,join:e.join_url||''})));
+    media.sort((a,b)=>(b.kind==='video')-(a.kind==='video')).forEach(x=>{
+      const src=x.file_path?`${base}/storage/v1/object/public/academy/${x.file_path.split('/').map(encodeURIComponent).join('/')}`:x.external_url;
+      const m=[x.title,x.kind==='video'?V:P,x.caption,{src,video:x.kind==='video',link:!x.file_path,event:x.event_id}];
+      BOOKS[x.book-1][6].push(m);MEDIA.push({book:x.book-1,m})});
+    if(keep)item=BOOKS[cur][6].indexOf(keep);
+    list();page();setEv(first());cal();event();fromHash();
+  }catch(e){console.error('Event tidak dapat dimuatkan',e)}
+};
+
+/* ---- Mula ---- */
+go(2);cal();event();
+const land=()=>paint($('land'),'#1f3f9a','#dd7449',true);land();
+const fromHash=()=>{const e=EVENTS.find(x=>'#acara-'+x.id===location.hash);if(e){setEv(e);cal();event();$('acara').scrollIntoView()}};
+fromHash();addEventListener('hashchange',fromHash);sync();
+let lastW=innerWidth,rt;
+addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{
+  land();sky();drawBook($('hero'),cur);drawBook($('bookCover'),cur);drawEvent()},150)});
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));
+const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});
+  links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+
+/* ---- Group Telegram: naik sendiri selepas tatal ke bawah sekali ---- */
+const TG=[
+  ['SALES & CAMPAIGN','Kempen jualan dan promosi semasa','https://t.me/+khD1ThtffU5jZTM9'],
+  ['RESELLER SUPPORT','Tanya soalan dan dapatkan bantuan team','https://t.me/+LG2raeLkfIY0NmQ1'],
+  ['VIDEO CONTENT BANK','Video siap untuk dimuat naik','https://t.me/+PcqoBt7gsAhhZTM9'],
+  ['OFFICIAL ANNOUNCEMENT','Pengumuman rasmi Rayhanah','https://t.me/+oL9wHE_V60IwMzZl'],
+  ['AKADEMI RAYHANAH','Kelas dan latihan untuk ejen','https://t.me/+1MBRKE0e2k05NDg1'],
+  ['MARKETING & CATALOGUE','Poster dan katalog produk','https://t.me/+EYy1Dgb6WQNiM2Q1']];
+const plane='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg>';
+$('tgList').innerHTML=TG.map(([n,d,u],i)=>`<li style="--i:${i}"><a href="${u}" target="_blank" rel="noopener"><span class="ic">${plane}</span><span><b>${i+1}. ${n}</b><small>${d}</small></span><span class="go">Join</span></a></li>`).join('');
+const tg=$('tg'),tgOpen=$('tgOpen');
+const openTg=()=>{if(tg.open)return;tg.showModal();tgOpen.classList.remove('on');requestAnimationFrame(()=>requestAnimationFrame(()=>tg.classList.add('on')));tg.querySelector('li a').focus({preventScroll:true})};
+const closeTg=()=>{if(!tg.open)return;tg.classList.remove('on');tg.style.translate='';setTimeout(()=>{tg.close();tgOpen.classList.add('on')},calm.matches?0:450)};
+tg.addEventListener('cancel',e=>{e.preventDefault();closeTg()});
+tg.addEventListener('click',e=>{if(e.target===tg){const r=tg.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)closeTg()}});
+$('tgClose').onclick=closeTg;let dragged=false;$('tgGrab').onclick=()=>{if(!dragged)closeTg();dragged=false};tgOpen.onclick=openTg;
+// Tarik pemegang ke bawah untuk tutup
+let y0=null;
+$('tgGrab').addEventListener('pointerdown',e=>{y0=e.clientY;tg.style.transition='none';e.target.setPointerCapture(e.pointerId)});
+$('tgGrab').addEventListener('pointermove',e=>{if(y0!=null)tg.style.translate=`0 ${Math.max(0,e.clientY-y0)}px`});
+$('tgGrab').addEventListener('pointerup',e=>{const d=e.clientY-y0;y0=null;dragged=Math.abs(d)>4;tg.style.transition='';if(d>90)closeTg();else if(d>4)tg.style.translate=''});
+// Sekali bagi setiap lawatan: sebaik sahaja ejen mula tatal ke bawah
+const firstScroll=()=>{if(scrollY<60)return;removeEventListener('scroll',firstScroll);
+  try{if(sessionStorage.getItem('tg-dilihat')){tgOpen.classList.add('on');return}sessionStorage.setItem('tg-dilihat','1')}catch{}
+  openTg()};
+addEventListener('scroll',firstScroll,{passive:true});
+}
+</script>
+</body>
+</html>
