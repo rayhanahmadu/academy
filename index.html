@@ -244,6 +244,7 @@ button.day:hover{transform:translateY(-3px);box-shadow:0 10px 14px -5px #4a3a209
 footer{background:var(--blue);color:#fff}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;padding-block:24px max(24px,env(safe-area-inset-bottom))}
 footer .wrap{align-items:center}
+@media(max-width:820px){footer .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
 footer .label{color:#fff}
 footer .admin{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #fff;border-radius:99px;color:#fff;font-size:15px;font-weight:700;text-decoration:none}
 footer .admin:hover{background:#fff;color:var(--blue)}
@@ -332,7 +333,7 @@ footer .admin:hover{background:#fff;color:var(--blue)}
 #tgOpen .hint{position:absolute;right:calc(100% + 14px);top:50%;margin-top:-26px;white-space:nowrap;padding:9px 16px 10px;border-radius:16px;background:var(--blue);color:#fff;font:700 15px/1.25 var(--sans);text-align:left;box-shadow:0 12px 24px -10px #1f3f9ab3;opacity:0;transition:opacity .35s .7s;pointer-events:none;animation:botTunjuk 1.3s ease-in-out infinite}
 #tgOpen .hint small{display:block;font-size:10.5px;letter-spacing:.16em;opacity:.8}
 #tgOpen .hint::after{content:"";position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right:0;border-left-color:var(--blue)}
-#tgOpen.on .ava[aria-expanded=false] .hint{opacity:1}
+#tgOpen.on.tengah .ava[aria-expanded=false] .hint,#tgOpen.on.ingat .ava[aria-expanded=false] .hint{opacity:1}
 @keyframes botTunjuk{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
 #tgOpen.on .body{animation:botApung 3.2s ease-in-out infinite}
 #tgOpen .eyes{transform-origin:60px 59.5px;animation:botKelip 4.6s infinite}
@@ -1146,7 +1147,8 @@ const talk=()=>{
 };
 const hush=()=>{clearInterval(typing);tgOpen.classList.remove('talking');bubble.hidden=true;ava.setAttribute('aria-expanded','false')};
 // Dari tengah skrin ke bucu kanan bawah
-const dim=$('botDim'),toCorner=()=>{tgOpen.classList.remove('tengah');dim.classList.remove('on')};
+// Label "Sila tekan saya" di bucu hanya sekejap supaya tidak menutup isi halaman
+let ingat=0;const dim=$('botDim'),toCorner=()=>{tgOpen.classList.remove('tengah');dim.classList.remove('on');tgOpen.classList.add('ingat');clearTimeout(ingat);ingat=setTimeout(()=>tgOpen.classList.remove('ingat'),4000)};
 ava.onclick=()=>bubble.hidden?talk():(hush(),toCorner());
 $('botHide').onclick=()=>{hush();toCorner();ava.focus()};
 botGo.onclick=()=>{hush();toCorner();openTg()};
